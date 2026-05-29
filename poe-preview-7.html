@@ -1,0 +1,1583 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S5 四心前置溫習 / S5 Four Centres Pre-Warmup</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']]
+    },
+    svg: { fontCache: 'global' },
+    chtml: { displayAlign: 'left', displayIndent: '0' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  body { font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
+  .tab-active { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; }
+  .difficulty-star { color: #f59e0b; }
+  .difficulty-empty { color: #d1d5db; }
+  .card { transition: all 0.3s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+  .solution { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .lang-tab-active { border-bottom: 3px solid #4f46e5; color: #4f46e5; font-weight: 700; }
+  .concept-card { background: linear-gradient(135deg, #fff 0%, #f9fafb 100%); }
+  .pitfall-card { background: linear-gradient(135deg, #fef2f2 0%, #fff 100%); border-left: 4px solid #ef4444; }
+  .tip-card { background: linear-gradient(135deg, #f0fdf4 0%, #fff 100%); border-left: 4px solid #22c55e; }
+  .strategy-card { background: linear-gradient(135deg, #eff6ff 0%, #fff 100%); border-left: 4px solid #3b82f6; }
+  .filter-btn { transition: all 0.2s; }
+  .filter-btn-active { background: #4f46e5; color: white; }
+  .topic-centroid { background: #dbeafe; color: #1e40af; }
+  .topic-circumcentre { background: #fce7f3; color: #be185d; }
+  .topic-orthocentre { background: #fef3c7; color: #92400e; }
+  .topic-incentre { background: #d1fae5; color: #065f46; }
+  .topic-mixed { background: #ede9fe; color: #5b21b6; }
+  .scroll-smooth { scroll-behavior: smooth; }
+  
+  /* 改良題目排版 */
+  .question-block {
+    line-height: 1.9;
+    font-size: 1.0rem;
+  }
+  .question-block p {
+    margin-bottom: 0.75rem;
+  }
+  .mc-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    border-left: 4px solid #6366f1;
+  }
+  @media (min-width: 640px) {
+    .mc-options {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .mc-option {
+    padding: 0.5rem 0.75rem;
+    background: white;
+    border-radius: 0.375rem;
+    border: 1px solid #e5e7eb;
+  }
+  .question-parts {
+    margin-top: 0.75rem;
+    padding-left: 0;
+  }
+  .part-item {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+  .display-math-wrapper {
+    margin: 0.75rem 0;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    border-left: 3px solid #93c5fd;
+    overflow-x: auto;
+  }
+  .step-block {
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    background: #fefce8;
+    border-radius: 0.5rem;
+    border-left: 3px solid #facc15;
+  }
+  .step-num {
+    display: inline-block;
+    background: #f59e0b;
+    color: white;
+    border-radius: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    text-align: center;
+    line-height: 1.5rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-right: 0.5rem;
+  }
+  .answer-box {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-radius: 0.5rem;
+    border-left: 4px solid #10b981;
+    font-weight: 600;
+    color: #065f46;
+  }
+  .key-tip {
+    margin: 0.75rem 0;
+    padding: 0.6rem 0.9rem;
+    background: #fef3c7;
+    border-radius: 0.5rem;
+    border-left: 3px solid #f59e0b;
+    font-size: 0.9rem;
+  }
+  .given-info {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  mjx-container { 
+    margin: 0 0.15em;
+  }
+  mjx-container[display="true"] {
+    margin: 0.5em 0 !important;
+  }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-indigo-50 min-h-screen scroll-smooth">
+
+<!-- Header -->
+<header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-2xl">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl md:text-5xl font-bold mb-2">📐 四心前置溫習</h1>
+    <p class="text-xl md:text-2xl opacity-90">S5 Four Centres Pre-Warmup</p>
+    <p class="mt-3 text-sm md:text-base opacity-80">形心 Centroid · 外心 Circumcentre · 垂心 Orthocentre · 內心 Incentre</p>
+  </div>
+</header>
+
+<!-- Tabs Navigation -->
+<nav class="sticky top-0 z-50 bg-white shadow-md">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-wrap gap-2 py-3">
+      <button onclick="showTab('concepts')" id="tab-concepts" class="tab-btn tab-active px-4 py-2 rounded-lg font-semibold text-sm md:text-base">
+        📚 概念 Concepts
+      </button>
+      <button onclick="showTab('pitfalls')" id="tab-pitfalls" class="tab-btn bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-semibold text-sm md:text-base">
+        ⚠️ 注意事項 Pitfalls
+      </button>
+      <button onclick="showTab('strategy')" id="tab-strategy" class="tab-btn bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-semibold text-sm md:text-base">
+        🧭 解題策略 Strategy
+      </button>
+      <button onclick="showTab('practice')" id="tab-practice" class="tab-btn bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-semibold text-sm md:text-base">
+        ✏️ 練習題 Practice
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container mx-auto px-4 py-8">
+
+<!-- ============== CONCEPTS TAB ============== -->
+<section id="content-concepts" class="tab-content">
+  <h2 class="text-3xl font-bold mb-6 text-indigo-900">📚 四心核心概念 / Four Centres Core Concepts</h2>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    
+    <!-- Centroid -->
+    <div class="concept-card rounded-2xl p-6 shadow-lg border-t-4 border-blue-500">
+      <div class="flex items-center mb-4">
+        <span class="text-4xl mr-3">🎯</span>
+        <div>
+          <h3 class="text-2xl font-bold text-blue-700">形心 Centroid (G)</h3>
+          <p class="text-sm text-gray-600">三條中線的交點 / Intersection of medians</p>
+        </div>
+      </div>
+      <div class="space-y-3 text-gray-800">
+        <p><strong>📏 公式 Formula:</strong></p>
+        <p class="bg-blue-50 p-3 rounded">\[G=\left(\frac{x_A+x_B+x_C}{3},\frac{y_A+y_B+y_C}{3}\right)\]</p>
+        <p><strong>🔑 重要性質 Key Properties:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li>形心把中線分成 \(2:1\)（從頂點起算 / from vertex）</li>
+          <li>The centroid divides each median in ratio \(2:1\)</li>
+          <li>三條中線把三角形分成 <strong class="text-red-600">6 個等面積</strong>小三角形</li>
+          <li>The 3 medians divide the triangle into <strong class="text-red-600">6 equal-area</strong> small triangles</li>
+          <li>形心永遠在三角形<strong>內部</strong> / Centroid is always <strong>inside</strong></li>
+        </ul>
+        <p><strong>⚡ 實用公式 Useful Formula:</strong></p>
+        <p class="bg-blue-50 p-3 rounded text-sm">已知形心 \(G\) 和對邊中點 \(D\)：\[A=3G-2D\]</p>
+      </div>
+    </div>
+
+    <!-- Circumcentre -->
+    <div class="concept-card rounded-2xl p-6 shadow-lg border-t-4 border-pink-500">
+      <div class="flex items-center mb-4">
+        <span class="text-4xl mr-3">⭕</span>
+        <div>
+          <h3 class="text-2xl font-bold text-pink-700">外心 Circumcentre (O)</h3>
+          <p class="text-sm text-gray-600">三邊中垂線的交點 / Intersection of perpendicular bisectors</p>
+        </div>
+      </div>
+      <div class="space-y-3 text-gray-800">
+        <p><strong>📏 定義性質 Defining Property:</strong></p>
+        <p class="bg-pink-50 p-3 rounded">\[OA=OB=OC=R \text{ (外接圓半徑)}\]</p>
+        <p><strong>🔑 位置 Position:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li>銳角三角形：<strong>內部</strong> / Acute: <strong>inside</strong></li>
+          <li>直角三角形：<strong class="text-red-600">斜邊中點</strong> / Right: <strong class="text-red-600">midpoint of hypotenuse</strong></li>
+          <li>鈍角三角形：<strong>外部</strong> / Obtuse: <strong>outside</strong></li>
+        </ul>
+        <p><strong>⚡ 直角三角形捷徑 Right Triangle Shortcut:</strong></p>
+        <p class="bg-pink-50 p-3 rounded text-sm">直接取斜邊中點，無需求中垂線！<br>Directly take hypotenuse midpoint—no need to compute perpendicular bisectors!</p>
+      </div>
+    </div>
+
+    <!-- Orthocentre -->
+    <div class="concept-card rounded-2xl p-6 shadow-lg border-t-4 border-amber-500">
+      <div class="flex items-center mb-4">
+        <span class="text-4xl mr-3">📐</span>
+        <div>
+          <h3 class="text-2xl font-bold text-amber-700">垂心 Orthocentre (H)</h3>
+          <p class="text-sm text-gray-600">三條高線的交點 / Intersection of altitudes</p>
+        </div>
+      </div>
+      <div class="space-y-3 text-gray-800">
+        <p><strong>📏 求法 Method:</strong></p>
+        <p class="bg-amber-50 p-3 rounded text-sm">高線斜率 = 對邊斜率的<strong>負倒數</strong><br>Altitude slope = <strong>negative reciprocal</strong> of opposite side slope</p>
+        <p><strong>🔑 位置 Position:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li>銳角三角形：<strong>內部</strong> / Acute: <strong>inside</strong></li>
+          <li>直角三角形：<strong class="text-red-600">直角頂點</strong> / Right: <strong class="text-red-600">at right-angle vertex</strong></li>
+          <li>鈍角三角形：<strong>外部</strong> / Obtuse: <strong>outside</strong></li>
+        </ul>
+        <p><strong>⚡ 特殊情況捷徑 Special Cases:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-sm bg-amber-50 p-3 rounded">
+          <li>若一邊水平 → 對面高線是<strong>垂直線</strong> \(x=k\)</li>
+          <li>若一邊垂直 → 對面高線是<strong>水平線</strong> \(y=k\)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Incentre -->
+    <div class="concept-card rounded-2xl p-6 shadow-lg border-t-4 border-emerald-500">
+      <div class="flex items-center mb-4">
+        <span class="text-4xl mr-3">🔵</span>
+        <div>
+          <h3 class="text-2xl font-bold text-emerald-700">內心 Incentre (I)</h3>
+          <p class="text-sm text-gray-600">三條角平分線的交點 / Intersection of angle bisectors</p>
+        </div>
+      </div>
+      <div class="space-y-3 text-gray-800">
+        <p><strong>📏 公式 Formula:</strong></p>
+        <p class="bg-emerald-50 p-3 rounded">\[I=\frac{aA+bB+cC}{a+b+c}\]</p>
+        <p class="text-xs text-gray-600">其中 \(a=BC\), \(b=CA\), \(c=AB\)（<strong class="text-red-600">對邊長</strong>作權重）</p>
+        <p><strong>🔑 重要性質 Key Properties:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li>到三邊距離相等 = 內切圓半徑 \(r\)</li>
+          <li>Equidistant from 3 sides = inradius \(r\)</li>
+          <li>內心永遠在三角形<strong>內部</strong></li>
+        </ul>
+        <p><strong>⚡ 直角三角形捷徑 Right Triangle:</strong></p>
+        <p class="bg-emerald-50 p-3 rounded text-sm">\[r=\frac{a+b-c}{2}\] 其中 \(c\) 為斜邊 / where \(c\) is hypotenuse</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Euler Line -->
+  <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 shadow-lg mb-6">
+    <h3 class="text-2xl font-bold mb-4 text-purple-800">🌟 歐拉線 Euler Line</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white p-4 rounded-xl">
+        <p class="font-bold mb-2 text-purple-700">中文重點</p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <li>外心 \(O\)、形心 \(G\)、垂心 \(H\) <strong>共線</strong></li>
+          <li>三點滿足比例 \(OG:GH = 1:2\)</li>
+          <li>向量關係 \(\vec{OH}=3\vec{OG}\)</li>
+          <li>⚠️ 共線 ≠ 等距！\(G\) <strong>不是</strong> \(OH\) 的中點</li>
+        </ul>
+      </div>
+      <div class="bg-white p-4 rounded-xl">
+        <p class="font-bold mb-2 text-purple-700">English Key Points</p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <li>\(O\), \(G\), \(H\) are <strong>collinear</strong></li>
+          <li>Ratio: \(OG:GH = 1:2\)</li>
+          <li>Vector: \(\vec{OH}=3\vec{OG}\)</li>
+          <li>⚠️ Collinear ≠ equidistant! \(G\) is <strong>not</strong> midpoint of \(OH\)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Comparison Table -->
+  <div class="bg-white rounded-2xl p-6 shadow-lg">
+    <h3 class="text-2xl font-bold mb-4 text-indigo-800">📊 四心快速比較 Quick Comparison</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-indigo-100">
+          <tr>
+            <th class="p-3 text-left">心 / Centre</th>
+            <th class="p-3 text-left">由哪三線交得 / From</th>
+            <th class="p-3 text-left">等距性質 / Equidistant</th>
+            <th class="p-3 text-left">直角三角形位置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b">
+            <td class="p-3 font-bold text-blue-700">形心 G</td>
+            <td class="p-3">三條中線 / Medians</td>
+            <td class="p-3">—</td>
+            <td class="p-3">內部 / Inside</td>
+          </tr>
+          <tr class="border-b bg-gray-50">
+            <td class="p-3 font-bold text-pink-700">外心 O</td>
+            <td class="p-3">三邊中垂線 / Perp. bisectors</td>
+            <td class="p-3">到<strong>頂點</strong>等距 / Vertices</td>
+            <td class="p-3">斜邊中點 / Midpoint of hyp.</td>
+          </tr>
+          <tr class="border-b">
+            <td class="p-3 font-bold text-amber-700">垂心 H</td>
+            <td class="p-3">三條高線 / Altitudes</td>
+            <td class="p-3">—</td>
+            <td class="p-3">直角頂點 / Right-angle vertex</td>
+          </tr>
+          <tr class="bg-gray-50">
+            <td class="p-3 font-bold text-emerald-700">內心 I</td>
+            <td class="p-3">三條角平分線 / Bisectors</td>
+            <td class="p-3">到<strong>邊</strong>等距 / Sides</td>
+            <td class="p-3">內部 \((r,r)\) 若直角在原點</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PITFALLS TAB ============== -->
+<section id="content-pitfalls" class="tab-content hidden">
+  <h2 class="text-3xl font-bold mb-6 text-red-800">⚠️ 常見陷阱與注意事項 / Common Pitfalls</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 1：把形心誤當中點</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>形心是三個頂點坐標的<strong>平均</strong>，不是任意兩點的中點。除以的是 <strong>3</strong>，不是 2！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> The centroid is the <strong>average</strong> of all 3 vertices. Divide by <strong>3</strong>, not 2!</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 2：外心 vs 內心的等距</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>外心到三<strong>頂點</strong>等距；內心到三<strong>邊</strong>等距。記反就全錯！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Circumcentre = equidistant from <strong>vertices</strong>. Incentre = equidistant from <strong>sides</strong>.</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 3：以為四心都在三角形內</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>只有形心和內心永遠在內部。鈍角三角形的外心和垂心都在<strong>外部</strong>。</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Only G and I are always inside. For obtuse triangles, O and H are <strong>outside</strong>.</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 4：歐拉線「三點共線」≠「三點等距」</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>\(O, G, H\) 共線，但比例是 \(OG:GH=1:2\)，不是 \(1:1\)！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> \(O, G, H\) collinear but ratio is \(1:2\), NOT \(1:1\).</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 5：內心公式權重錯誤</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>\(I=\frac{aA+bB+cC}{a+b+c}\) 中，頂點 \(A\) 的權重是<strong>對邊</strong> \(BC\)，不是 \(AB\) 或 \(AC\)！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Vertex \(A\)'s weight is opposite side \(BC=a\), NOT \(AB\) or \(AC\)!</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 6：分中線分成 3 份還是 6 份？</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>三條中線把三角形分成 <strong>6 個等面積</strong>小三角形（不是 3 個！）。</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> 3 medians → <strong>6 equal-area</strong> small triangles, not 3!</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 7：垂直斜率搞錯</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>高線斜率是對邊斜率的<strong>負倒數</strong> \(-\frac{1}{m}\)，不是 \(-m\) 或 \(\frac{1}{m}\)。</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Altitude slope = <strong>negative reciprocal</strong> \(-\frac{1}{m}\), not \(-m\) or \(\frac{1}{m}\).</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 8：忘了直角三角形捷徑</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>直角三角形：外心 = 斜邊中點；垂心 = 直角頂點。不需要求中垂線或高線！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Right triangle: O = midpoint of hypotenuse; H = right-angle vertex.</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 9：角平分線比例反了</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>角平分線定理：\(\frac{BD}{DC}=\frac{AB}{AC}\)，<strong>同側對應同側</strong>，別反轉！</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Angle bisector theorem: \(\frac{BD}{DC}=\frac{AB}{AC}\). Match correctly!</p>
+    </div>
+
+    <div class="pitfall-card rounded-xl p-5 shadow-md">
+      <h3 class="font-bold text-lg text-red-700 mb-2">❌ 陷阱 10：水平線/垂直線忘記特殊處理</h3>
+      <p class="text-sm text-gray-700"><strong>中文：</strong>水平線斜率 = 0，垂直線斜率<strong>不存在</strong>。寫高線方程時要直接寫 \(x=k\) 或 \(y=k\)。</p>
+      <p class="text-sm text-gray-700 mt-2"><strong>English:</strong> Horizontal: slope = 0. Vertical: slope undefined. Write as \(x=k\) or \(y=k\) directly!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STRATEGY TAB ============== -->
+<section id="content-strategy" class="tab-content hidden">
+  <h2 class="text-3xl font-bold mb-6 text-blue-800">🧭 解題策略與邏輯 / Solving Strategy &amp; Logic</h2>
+
+  <div class="space-y-5">
+    
+    <div class="strategy-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-blue-700 mb-3">🔍 第一步：辨認題目要求哪一個心？</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-white p-4 rounded-lg">
+          <p class="font-bold mb-2">看到關鍵字 / Keywords:</p>
+          <ul class="space-y-1">
+            <li>📌 「平均位置」/ "average" → <strong class="text-blue-600">形心 G</strong></li>
+            <li>📌 「到頂點等距」→ <strong class="text-pink-600">外心 O</strong></li>
+            <li>📌 「外接圓」→ <strong class="text-pink-600">外心 O</strong></li>
+            <li>📌 「高線」「垂直」→ <strong class="text-amber-600">垂心 H</strong></li>
+            <li>📌 「角平分線」→ <strong class="text-emerald-600">內心 I</strong></li>
+            <li>📌 「內切圓」→ <strong class="text-emerald-600">內心 I</strong></li>
+            <li>📌 「到邊等距」→ <strong class="text-emerald-600">內心 I</strong></li>
+          </ul>
+        </div>
+        <div class="bg-white p-4 rounded-lg">
+          <p class="font-bold mb-2">應用情境 / Context:</p>
+          <ul class="space-y-1">
+            <li>⚖️ 平衡感應器、重心 → 形心 G</li>
+            <li>📡 監視鏡頭等距三點 → 外心 O</li>
+            <li>📐 垂直交會的路線 → 垂心 H</li>
+            <li>🛡️ 安全距離、最大內接圓 → 內心 I</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-blue-700 mb-3">🎯 形心題目的解題邏輯 / Centroid Strategy</h3>
+      <ol class="list-decimal list-inside space-y-2 text-sm">
+        <li><strong>正向計算：</strong>三點直接平均 \(G=\frac{A+B+C}{3}\)</li>
+        <li><strong>反求頂點：</strong>已知 \(G\) 和兩頂點 → \(C=3G-A-B\)</li>
+        <li><strong>已知中點：</strong>已知 \(G\) 和對邊中點 \(D\) → \(A=3G-2D\)</li>
+        <li><strong>面積題：</strong>記住 6 等面積 → 每塊 \(=\frac{S}{6}\)</li>
+        <li><strong>比例題：</strong>形心將中線分 \(2:1\)（頂點 → 中點）</li>
+      </ol>
+    </div>
+
+    <div class="strategy-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-blue-700 mb-3">⭕ 外心題目的解題邏輯 / Circumcentre Strategy</h3>
+      <ol class="list-decimal list-inside space-y-2 text-sm">
+        <li><strong>檢查是否直角三角形！</strong> 若是 → 直接取斜邊中點 ✨</li>
+        <li><strong>若有對稱軸：</strong>外心必在對稱軸上，設 \(O=(k, y)\) 後用一條等距式即可解出</li>
+        <li><strong>一般情況：</strong>設 \(O=(x,y)\)，列出 \(OA^2=OB^2\) 和 \(OA^2=OC^2\) 兩個方程聯立</li>
+        <li><strong>外接圓半徑：</strong>\(R=OA=OB=OC\)，找其中一個即可</li>
+      </ol>
+    </div>
+
+    <div class="strategy-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-blue-700 mb-3">📐 垂心題目的解題邏輯 / Orthocentre Strategy</h3>
+      <ol class="list-decimal list-inside space-y-2 text-sm">
+        <li><strong>檢查是否直角三角形！</strong> 若是 → 垂心 = 直角頂點 ✨</li>
+        <li><strong>找最簡單的兩條高線：</strong>
+          <ul class="list-disc list-inside ml-5 mt-1">
+            <li>若一邊水平 → 對面高線是垂直線 \(x=k\)</li>
+            <li>若一邊垂直 → 對面高線是水平線 \(y=k\)</li>
+          </ul>
+        </li>
+        <li><strong>一般高線：</strong>找對邊斜率 \(m\)，高線斜率 \(=-\frac{1}{m}\)，過對應頂點</li>
+        <li><strong>聯立兩條高線方程</strong> → 交點即為 \(H\)</li>
+      </ol>
+    </div>
+
+    <div class="strategy-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-blue-700 mb-3">🔵 內心題目的解題邏輯 / Incentre Strategy</h3>
+      <ol class="list-decimal list-inside space-y-2 text-sm">
+        <li><strong>先計算三邊長</strong> \(a=BC, b=CA, c=AB\)</li>
+        <li><strong>用權重公式：</strong>\(I=\frac{aA+bB+cC}{a+b+c}\) ⚠️ 對邊作權重</li>
+        <li><strong>直角三角形捷徑：</strong>\(r=\frac{a+b-c}{2}\)（\(c\) 為斜邊）</li>
+        <li><strong>角平分線：</strong>用半角公式 \(\tan\frac{\theta}{2}=\frac{\sin\theta}{1+\cos\theta}\)</li>
+        <li><strong>角平分線定理：</strong>\(\frac{BD}{DC}=\frac{AB}{AC}\)（同側比同側）</li>
+      </ol>
+    </div>
+
+    <div class="tip-card rounded-xl p-6 shadow-md">
+      <h3 class="text-xl font-bold text-green-700 mb-3">💡 通用技巧 General Tips</h3>
+      <ul class="list-disc list-inside space-y-2 text-sm">
+        <li><strong>畫圖！</strong>畫一個粗略的草圖能避免 80% 的錯誤</li>
+        <li><strong>先檢查特殊情況：</strong>直角？等腰？等邊？</li>
+        <li><strong>用對稱軸：</strong>等腰三角形四心都在對稱軸上</li>
+        <li><strong>歐拉線：</strong>已知兩個心可推第三個（\(O, G, H\)；不包含內心 \(I\)！）</li>
+        <li><strong>檢查答案合理性：</strong>形心和內心一定在三角形內</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== PRACTICE TAB ============== -->
+<section id="content-practice" class="tab-content hidden">
+  <h2 class="text-3xl font-bold mb-6 text-purple-900">✏️ 練習題 / Practice Questions</h2>
+  
+  <div class="bg-white rounded-xl p-4 shadow-md mb-6">
+    <p class="font-semibold mb-3 text-gray-700">🔍 按主題篩選 / Filter by Topic:</p>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="filterTopic('all', event)" class="filter-btn filter-btn-active px-3 py-1.5 rounded-full text-sm bg-gray-100">全部 All (32)</button>
+      <button onclick="filterTopic('centroid', event)" class="filter-btn px-3 py-1.5 rounded-full text-sm bg-blue-100 text-blue-800">🎯 形心 Centroid</button>
+      <button onclick="filterTopic('circumcentre', event)" class="filter-btn px-3 py-1.5 rounded-full text-sm bg-pink-100 text-pink-800">⭕ 外心 Circumcentre</button>
+      <button onclick="filterTopic('orthocentre', event)" class="filter-btn px-3 py-1.5 rounded-full text-sm bg-amber-100 text-amber-800">📐 垂心 Orthocentre</button>
+      <button onclick="filterTopic('incentre', event)" class="filter-btn px-3 py-1.5 rounded-full text-sm bg-emerald-100 text-emerald-800">🔵 內心 Incentre</button>
+      <button onclick="filterTopic('mixed', event)" class="filter-btn px-3 py-1.5 rounded-full text-sm bg-purple-100 text-purple-800">🌈 綜合 Mixed</button>
+    </div>
+  </div>
+
+  <div id="questions-container" class="space-y-6">
+    <!-- Questions injected here -->
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-gradient-to-r from-indigo-900 to-purple-900 text-white py-6 mt-10">
+  <div class="container mx-auto px-4 text-center">
+    <p class="text-sm opacity-90">📐 S5 Four Centres Pre-Warmup · 中五四心前置溫習</p>
+    <p class="text-xs opacity-70 mt-1">為中四升中五同學準備的形心、外心、垂心、內心溫習工具</p>
+  </div>
+</footer>
+
+<script>
+// Tab switching
+function showTab(tabName) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById('content-' + tabName).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('tab-active');
+    btn.classList.add('bg-gray-100', 'hover:bg-gray-200');
+  });
+  const activeBtn = document.getElementById('tab-' + tabName);
+  activeBtn.classList.add('tab-active');
+  activeBtn.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Helper functions for building structured content
+const Q = (text) => `<p class="mb-2">${text}</p>`;
+const Given = (text) => `<div class="given-info"><strong>📋 已知 / Given:</strong><div class="mt-1">${text}</div></div>`;
+const Display = (latex) => `<div class="display-math-wrapper">\\[${latex}\\]</div>`;
+const Parts = (items) => `<div class="question-parts">${items.map(it => `<div class="part-item">${it}</div>`).join('')}</div>`;
+const MC = (opts) => `<div class="mc-options">${opts.map(o => `<div class="mc-option">${o}</div>`).join('')}</div>`;
+const Step = (n, content) => `<div class="step-block"><span class="step-num">${n}</span><strong>步驟 / Step ${n}：</strong>${content}</div>`;
+const Tip = (content) => `<div class="key-tip">💡 <strong>關鍵提示 / Key Tip：</strong>${content}</div>`;
+const Answer = (content) => `<div class="answer-box">✅ <strong>答案 / Answer：</strong>${content}</div>`;
+
+// Question data - much cleaner structure
+const questions = [
+  {
+    id: 'W01', title: 'Centroid Coordinates MC / 形心坐標選擇題',
+    topic: 'centroid', topicLabel: '形心 Centroid', difficulty: 1, type: 'MC',
+    zh: Given(`\\(\\triangle ABC\\) 的頂點為 \\(A=(2,3),\\ B=(8,5),\\ C=(-1,7)\\)`)
+        + Q(`求形心 \\(G\\) 的坐標。`)
+        + MC([`<strong>A.</strong> \\((3,5)\\)`, `<strong>B.</strong> \\((4,4)\\)`, `<strong>C.</strong> \\(\\left(\\dfrac{7}{2},5\\right)\\)`, `<strong>D.</strong> \\((9,15)\\)`]),
+    en: Given(`\\(\\triangle ABC\\) with vertices \\(A=(2,3),\\ B=(8,5),\\ C=(-1,7)\\)`)
+        + Q(`Find the coordinates of the centroid \\(G\\).`)
+        + MC([`<strong>A.</strong> \\((3,5)\\)`, `<strong>B.</strong> \\((4,4)\\)`, `<strong>C.</strong> \\(\\left(\\dfrac{7}{2},5\\right)\\)`, `<strong>D.</strong> \\((9,15)\\)`]),
+    solZh: Step(1, `形心是三個頂點坐標的<strong>平均</strong>：`)
+        + Display(`G=\\left(\\frac{2+8+(-1)}{3},\\frac{3+5+7}{3}\\right)=\\left(\\frac{9}{3},\\frac{15}{3}\\right)=(3,5)`)
+        + Tip(`形心 ≠ 任意兩點的中點，必須三個頂點全部加起來再除以 <strong>3</strong>。`)
+        + Answer(`<strong>A. \\((3,5)\\)</strong>`),
+    solEn: Step(1, `The centroid is the <strong>average</strong> of all three vertices:`)
+        + Display(`G=\\left(\\frac{2+8+(-1)}{3},\\frac{3+5+7}{3}\\right)=(3,5)`)
+        + Tip(`Centroid ≠ midpoint of any two points. Sum all three vertices, divide by <strong>3</strong>.`)
+        + Answer(`<strong>A. \\((3,5)\\)</strong>`)
+  },
+
+  {
+    id: 'W02', title: 'Missing Vertex from Centroid / 已知形心反求頂點',
+    topic: 'centroid', topicLabel: '形心 Centroid', difficulty: 2, type: 'SA',
+    zh: Given(`在 \\(\\triangle ABC\\) 中，\\(A=(1,2),\\ B=(4,-3),\\ G=(3,1)\\)，其中 \\(G\\) 是形心`)
+        + Q(`求 \\(C\\) 的坐標。`),
+    en: Given(`In \\(\\triangle ABC\\), \\(A=(1,2),\\ B=(4,-3),\\ G=(3,1)\\), where \\(G\\) is the centroid`)
+        + Q(`Find the coordinates of \\(C\\).`),
+    solZh: Step(1, `由形心公式 \\(G=\\dfrac{A+B+C}{3}\\) 變形：`)
+        + Display(`C=3G-A-B`)
+        + Step(2, `代入計算：`)
+        + Display(`3G=(9,3)`)
+        + Display(`C=(9,3)-(1,2)-(4,-3)=(9-1-4,\\ 3-2+3)=(4,4)`)
+        + Tip(`三個頂點的坐標總和 = \\(3 \\times\\) 形心坐標，反求頂點時直接套用 \\(C=3G-A-B\\)。`)
+        + Answer(`\\(C=(4,4)\\)`),
+    solEn: Step(1, `From the centroid formula, rearrange:`)
+        + Display(`C=3G-A-B`)
+        + Step(2, `Substitute:`)
+        + Display(`3G=(9,3)`)
+        + Display(`C=(9,3)-(1,2)-(4,-3)=(4,4)`)
+        + Tip(`Sum of 3 vertices = 3 × centroid. Use \\(C=3G-A-B\\) directly.`)
+        + Answer(`\\(C=(4,4)\\)`)
+  },
+
+  {
+    id: 'W03', title: 'Vertex, Centroid and Midpoint Ratio / 頂點、形心、中點 2:1',
+    topic: 'centroid', topicLabel: '形心 Centroid', difficulty: 2, type: 'SA',
+    zh: Given(`\\(\\triangle ABC\\) 的形心 \\(G=(2,3)\\)；\\(BC\\) 的中點 \\(D=(5,4)\\)`)
+        + Q(`求 \\(A\\) 的坐標。`),
+    en: Given(`Centroid \\(G=(2,3)\\); midpoint of \\(BC\\) is \\(D=(5,4)\\)`)
+        + Q(`Find \\(A\\).`),
+    solZh: Step(1, `形心將中線分成 \\(AG:GD=2:1\\)，故：`)
+        + Display(`G=\\frac{A+2D}{3}\\quad\\Longrightarrow\\quad A=3G-2D`)
+        + Step(2, `代入計算：`)
+        + Display(`A=3(2,3)-2(5,4)=(6,9)-(10,8)=(-4,1)`)
+        + Tip(`若已知形心 \\(G\\) 和對邊中點 \\(D\\)，<strong>不要再設</strong> \\(B,C\\)，直接用 \\(A=3G-2D\\)。`)
+        + Answer(`\\(A=(-4,1)\\)`),
+    solEn: Step(1, `Centroid divides median \\(AG:GD=2:1\\), so:`)
+        + Display(`A=3G-2D`)
+        + Step(2, `Substitute:`)
+        + Display(`A=3(2,3)-2(5,4)=(-4,1)`)
+        + Tip(`No need to set up \\(B,C\\)—use \\(A=3G-2D\\) directly.`)
+        + Answer(`\\(A=(-4,1)\\)`)
+  },
+
+  {
+    id: 'W04', title: 'Six Equal Areas MC / 六個等面積小三角形',
+    topic: 'centroid', topicLabel: '形心與面積', difficulty: 1, type: 'MC',
+    zh: Given(`\\(\\triangle ABC\\) 的面積為 \\(54\\)，三條中線把它分成 \\(6\\) 個小三角形`)
+        + Q(`每個小三角形的面積是多少？`)
+        + MC([`<strong>A.</strong> \\(6\\)`, `<strong>B.</strong> \\(9\\)`, `<strong>C.</strong> \\(18\\)`, `<strong>D.</strong> \\(27\\)`]),
+    en: Given(`Area of \\(\\triangle ABC=54\\); 3 medians divide it into 6 small triangles`)
+        + Q(`Find the area of each small triangle.`)
+        + MC([`<strong>A.</strong> \\(6\\)`, `<strong>B.</strong> \\(9\\)`, `<strong>C.</strong> \\(18\\)`, `<strong>D.</strong> \\(27\\)`]),
+    solZh: Step(1, `三條中線把三角形分成 <strong>6 個等面積</strong>小三角形：`)
+        + Display(`\\text{每個小三角形面積}=\\frac{54}{6}=9`)
+        + Tip(`不是分成 \\(3\\) 份，而是 \\(6\\) 份！`)
+        + Answer(`<strong>B. \\(9\\)</strong>`),
+    solEn: Step(1, `3 medians divide a triangle into <strong>6 equal-area</strong> small triangles:`)
+        + Display(`\\text{Each area}=\\frac{54}{6}=9`)
+        + Tip(`Not 3 pieces, but <strong>6</strong>!`)
+        + Answer(`<strong>B. \\(9\\)</strong>`)
+  },
+
+  {
+    id: 'W05', title: 'Right Triangle Centres Matching / 直角三角形四心配對',
+    topic: 'mixed', topicLabel: '直角三角形四心', difficulty: 2, type: 'SA',
+    zh: Given(`\\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\)`)
+        + Q(`回答以下：`)
+        + Parts([
+          `<strong>(a)</strong> 垂心 \\(H\\) 是哪一點？`,
+          `<strong>(b)</strong> 外心 \\(O\\) 是哪一點？`,
+          `<strong>(c)</strong> 形心 \\(G\\) 是哪一點？`,
+          `<strong>(d)</strong> 內心 \\(I\\) 是哪一點？`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\)`)
+        + Q(`Find each centre:`)
+        + Parts([
+          `<strong>(a)</strong> Orthocentre \\(H\\)?`,
+          `<strong>(b)</strong> Circumcentre \\(O\\)?`,
+          `<strong>(c)</strong> Centroid \\(G\\)?`,
+          `<strong>(d)</strong> Incentre \\(I\\)?`
+        ]),
+    solZh: `<p class="mb-2"><strong>觀察：</strong>\\(AB\\) 在 \\(x\\) 軸上，\\(AC\\) 在 \\(y\\) 軸上 → 直角在 \\(A\\)。</p>`
+        + Step('a', `直角三角形垂心 = 直角頂點：`) + Display(`H=A=(0,0)`)
+        + Step('b', `直角三角形外心 = 斜邊中點：`) + Display(`O=\\left(\\frac{8+0}{2},\\frac{0+6}{2}\\right)=(4,3)`)
+        + Step('c', `形心 = 三點平均：`) + Display(`G=\\left(\\frac{0+8+0}{3},\\frac{0+0+6}{3}\\right)=\\left(\\frac{8}{3},2\\right)`)
+        + Step('d', `三邊長 \\(6,8,10\\)，內切半徑 \\(r=\\dfrac{6+8-10}{2}=2\\)。直角在原點且兩腳沿坐標軸：`) + Display(`I=(r,r)=(2,2)`)
+        + Answer(`<strong>(a)</strong> \\(H=(0,0)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(O=(4,3)\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(G=\\left(\\dfrac{8}{3},2\\right)\\) &nbsp;|&nbsp; <strong>(d)</strong> \\(I=(2,2)\\)`),
+    solEn: `<p class="mb-2"><strong>Observation:</strong> \\(AB\\) on \\(x\\)-axis, \\(AC\\) on \\(y\\)-axis → right angle at \\(A\\).</p>`
+        + Step('a', `Orthocentre = right-angle vertex:`) + Display(`H=(0,0)`)
+        + Step('b', `Circumcentre = midpoint of hypotenuse:`) + Display(`O=(4,3)`)
+        + Step('c', `Centroid = average:`) + Display(`G=\\left(\\frac{8}{3},2\\right)`)
+        + Step('d', `Sides 6,8,10; \\(r=\\dfrac{6+8-10}{2}=2\\):`) + Display(`I=(r,r)=(2,2)`)
+        + Answer(`<strong>(a)</strong> \\(H=(0,0)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(O=(4,3)\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(G=\\left(\\dfrac{8}{3},2\\right)\\) &nbsp;|&nbsp; <strong>(d)</strong> \\(I=(2,2)\\)`)
+  },
+
+  {
+    id: 'W06', title: 'Circumcentre Means Equal Distance / 外心代表到三頂點等距',
+    topic: 'circumcentre', topicLabel: '外心 Circumcentre', difficulty: 2, type: 'MC',
+    zh: Q(`若 \\(O\\) 是 \\(\\triangle ABC\\) 的外心，下列哪一句必定正確？`)
+        + MC([
+          `<strong>A.</strong> \\(O\\) 到三邊距離相等。`,
+          `<strong>B.</strong> \\(O\\) 到三頂點距離相等。`,
+          `<strong>C.</strong> \\(O\\) 一定在三角形內部。`,
+          `<strong>D.</strong> \\(O\\) 一定在角平分線上。`
+        ]),
+    en: Q(`If \\(O\\) is the circumcentre of \\(\\triangle ABC\\), which must be true?`)
+        + MC([
+          `<strong>A.</strong> \\(O\\) is equidistant from the three sides.`,
+          `<strong>B.</strong> \\(O\\) is equidistant from the three vertices.`,
+          `<strong>C.</strong> \\(O\\) must lie inside the triangle.`,
+          `<strong>D.</strong> \\(O\\) must lie on the angle bisectors.`
+        ]),
+    solZh: Step(1, `外心是外接圓圓心，故 \\(OA=OB=OC\\)，到三<strong>頂點</strong>等距。`)
+        + Step(2, `逐項檢查錯誤選項：`)
+        + `<ul class="list-disc list-inside ml-4 text-sm space-y-1 my-2">
+            <li><strong>A 錯：</strong>到三<strong>邊</strong>等距是內心性質</li>
+            <li><strong>C 錯：</strong>鈍角三角形外心在<strong>外部</strong></li>
+            <li><strong>D 錯：</strong>角平分線交點是內心</li>
+          </ul>`
+        + Tip(`記住口訣：<strong>外</strong>心到<strong>頂</strong>點等距；<strong>內</strong>心到<strong>邊</strong>等距。`)
+        + Answer(`<strong>B</strong>`),
+    solEn: Step(1, `Circumcentre = centre of circumscribed circle, so \\(OA=OB=OC\\) (equidistant from <strong>vertices</strong>).`)
+        + Step(2, `Check wrong options:`)
+        + `<ul class="list-disc list-inside ml-4 text-sm space-y-1 my-2">
+            <li><strong>A wrong:</strong> Equidistant from sides → incentre</li>
+            <li><strong>C wrong:</strong> Obtuse triangle: circumcentre outside</li>
+            <li><strong>D wrong:</strong> Angle bisectors meet at incentre</li>
+          </ul>`
+        + Answer(`<strong>B</strong>`)
+  },
+
+  {
+    id: 'W07', title: 'Hypotenuse Midpoint Shortcut / 斜邊中點捷徑',
+    topic: 'circumcentre', topicLabel: '外心 Circumcentre', difficulty: 1, type: 'SA',
+    zh: Given(`某直角三角形的斜邊兩端為 \\((1,2)\\) 及 \\((7,10)\\)`)
+        + Q(`求外心和外接圓半徑。`),
+    en: Given(`Right triangle with hypotenuse endpoints \\((1,2)\\) and \\((7,10)\\)`)
+        + Q(`Find circumcentre and circumradius.`),
+    solZh: Step(1, `直角三角形外心 = 斜邊中點：`)
+        + Display(`O=\\left(\\frac{1+7}{2},\\frac{2+10}{2}\\right)=(4,6)`)
+        + Step(2, `斜邊長：`)
+        + Display(`\\sqrt{(7-1)^2+(10-2)^2}=\\sqrt{36+64}=10`)
+        + Step(3, `外接圓半徑 = 斜邊長的一半：`)
+        + Display(`R=\\frac{10}{2}=5`)
+        + Answer(`\\(O=(4,6),\\ R=5\\)`),
+    solEn: Step(1, `Circumcentre = midpoint of hypotenuse:`)
+        + Display(`O=(4,6)`)
+        + Step(2, `Hypotenuse length:`)
+        + Display(`\\sqrt{36+64}=10`)
+        + Step(3, `Radius = half of hypotenuse:`)
+        + Display(`R=5`)
+        + Answer(`\\(O=(4,6),\\ R=5\\)`)
+  },
+
+  {
+    id: 'W08', title: 'Orthocentre from Simple Slopes / 用斜率求垂心',
+    topic: 'orthocentre', topicLabel: '垂心 Orthocentre', difficulty: 2, type: 'SA',
+    zh: Given(`\\(A=(0,0),\\ B=(4,0),\\ C=(1,3)\\)`)
+        + Q(`求 \\(\\triangle ABC\\) 的垂心 \\(H\\)。`),
+    en: Given(`\\(A=(0,0),\\ B=(4,0),\\ C=(1,3)\\)`)
+        + Q(`Find the orthocentre \\(H\\).`),
+    solZh: Step(1, `\\(AB\\) 在 \\(x\\) 軸（水平）→ 對面 \\(C\\) 的高線是<strong>垂直線</strong>：`)
+        + Display(`x=1`)
+        + Step(2, `求 \\(BC\\) 的斜率：`)
+        + Display(`m_{BC}=\\frac{3-0}{1-4}=-1`)
+        + Step(3, `\\(A\\) 的高線斜率為負倒數 \\(=1\\)，過 \\(A=(0,0)\\)：`)
+        + Display(`y=x`)
+        + Step(4, `聯立 \\(x=1\\) 與 \\(y=x\\)：`)
+        + Display(`H=(1,1)`)
+        + Tip(`<strong>水平邊 → 對面高線是垂直線</strong>，最快！`)
+        + Answer(`\\(H=(1,1)\\)`),
+    solEn: Step(1, `\\(AB\\) is horizontal → altitude from \\(C\\) is <strong>vertical</strong>:`)
+        + Display(`x=1`)
+        + Step(2, `Slope of \\(BC\\):`)
+        + Display(`m_{BC}=-1`)
+        + Step(3, `Altitude from \\(A\\) has slope \\(=1\\):`)
+        + Display(`y=x`)
+        + Step(4, `Solve:`)
+        + Display(`H=(1,1)`)
+        + Answer(`\\(H=(1,1)\\)`)
+  },
+
+  {
+    id: 'W09', title: 'Which Line Is the Altitude? / 哪一條是高？',
+    topic: 'orthocentre', topicLabel: '垂心 Orthocentre', difficulty: 2, type: 'MC',
+    zh: Given(`\\(A=(1,2),\\ B=(5,4),\\ C=(3,8)\\)`)
+        + Q(`求由 \\(A\\) 至 \\(BC\\) 的高的方程。`)
+        + MC([
+          `<strong>A.</strong> \\(y-2=-2(x-1)\\)`,
+          `<strong>B.</strong> \\(y-2=\\dfrac{1}{2}(x-1)\\)`,
+          `<strong>C.</strong> \\(y-2=2(x-1)\\)`,
+          `<strong>D.</strong> \\(x=1\\)`
+        ]),
+    en: Given(`\\(A=(1,2),\\ B=(5,4),\\ C=(3,8)\\)`)
+        + Q(`Find the altitude equation from \\(A\\) to \\(BC\\).`)
+        + MC([
+          `<strong>A.</strong> \\(y-2=-2(x-1)\\)`,
+          `<strong>B.</strong> \\(y-2=\\dfrac{1}{2}(x-1)\\)`,
+          `<strong>C.</strong> \\(y-2=2(x-1)\\)`,
+          `<strong>D.</strong> \\(x=1\\)`
+        ]),
+    solZh: Step(1, `求 \\(BC\\) 的斜率：`)
+        + Display(`m_{BC}=\\frac{8-4}{3-5}=\\frac{4}{-2}=-2`)
+        + Step(2, `高線斜率為負倒數：`)
+        + Display(`m_{altitude}=\\frac{1}{2}`)
+        + Step(3, `過 \\(A=(1,2)\\)：`)
+        + Display(`y-2=\\frac{1}{2}(x-1)`)
+        + Answer(`<strong>B</strong>`),
+    solEn: Step(1, `Slope of \\(BC\\):`)
+        + Display(`m_{BC}=-2`)
+        + Step(2, `Altitude slope = negative reciprocal:`)
+        + Display(`m=\\frac{1}{2}`)
+        + Step(3, `Through \\(A=(1,2)\\):`)
+        + Display(`y-2=\\frac{1}{2}(x-1)`)
+        + Answer(`<strong>B</strong>`)
+  },
+
+  {
+    id: 'W10', title: 'Inradius and Incentre in a Right Triangle / 直角三角形內切半徑與內心',
+    topic: 'incentre', topicLabel: '內心 Incentre', difficulty: 2, type: 'SA',
+    zh: Given(`直角三角形 \\(A=(0,0),\\ B=(12,0),\\ C=(0,5)\\)`)
+        + Q(`求內心 \\(I\\)，並寫出內切圓方程。`),
+    en: Given(`Right triangle \\(A=(0,0),\\ B=(12,0),\\ C=(0,5)\\)`)
+        + Q(`Find incentre \\(I\\) and equation of the incircle.`),
+    solZh: Step(1, `兩腳長 \\(12,5\\)，斜邊：`)
+        + Display(`\\sqrt{12^2+5^2}=13`)
+        + Step(2, `直角三角形內切半徑公式：`)
+        + Display(`r=\\frac{12+5-13}{2}=2`)
+        + Step(3, `直角在原點，兩腳沿坐標軸 → \\(I=(r,r)\\)：`)
+        + Display(`I=(2,2)`)
+        + Step(4, `內切圓方程：`)
+        + Display(`(x-2)^2+(y-2)^2=4`)
+        + Answer(`\\(I=(2,2)\\)，內切圓 \\((x-2)^2+(y-2)^2=4\\)`),
+    solEn: Step(1, `Legs \\(12,5\\); hypotenuse:`)
+        + Display(`\\sqrt{144+25}=13`)
+        + Step(2, `Inradius formula:`)
+        + Display(`r=\\frac{12+5-13}{2}=2`)
+        + Step(3, `Right angle at origin, legs on axes → \\(I=(r,r)\\):`)
+        + Display(`I=(2,2)`)
+        + Step(4, `Incircle equation:`)
+        + Display(`(x-2)^2+(y-2)^2=4`)
+        + Answer(`\\(I=(2,2)\\), incircle \\((x-2)^2+(y-2)^2=4\\)`)
+  },
+
+  {
+    id: 'W11', title: 'Incentre Weighting Formula / 內心公式的權重',
+    topic: 'incentre', topicLabel: '內心 Incentre', difficulty: 3, type: 'SA',
+    zh: Given(`\\(\\triangle ABC\\) 中，\\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\)。<br>邊長：\\(BC=15,\\ CA=13,\\ AB=14\\)`)
+        + Q(`求內心 \\(I\\)。`),
+    en: Given(`\\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\); sides \\(BC=15,\\ CA=13,\\ AB=14\\)`)
+        + Q(`Find the incentre \\(I\\).`),
+    solZh: Step(1, `內心公式（<strong>權重 = 對邊長</strong>）：`)
+        + Display(`I=\\frac{aA+bB+cC}{a+b+c},\\quad a=BC=15,\\ b=CA=13,\\ c=AB=14`)
+        + Step(2, `周長：`)
+        + Display(`a+b+c=15+13+14=42`)
+        + Step(3, `計算 \\(x\\) 坐標：`)
+        + Display(`I_x=\\frac{15(0)+13(14)+14(5)}{42}=\\frac{182+70}{42}=6`)
+        + Step(4, `計算 \\(y\\) 坐標：`)
+        + Display(`I_y=\\frac{15(0)+13(0)+14(12)}{42}=\\frac{168}{42}=4`)
+        + Tip(`頂點 \\(A\\) 的權重是<strong>對邊</strong> \\(BC=a\\)，不是 \\(AB\\) 或 \\(AC\\)！`)
+        + Answer(`\\(I=(6,4)\\)`),
+    solEn: Step(1, `Incentre formula (<strong>weight = opposite side</strong>):`)
+        + Display(`I=\\frac{aA+bB+cC}{a+b+c}`)
+        + Step(2, `Perimeter \\(=42\\).`)
+        + Step(3, `Compute:`)
+        + Display(`I_x=\\frac{182+70}{42}=6,\\quad I_y=\\frac{168}{42}=4`)
+        + Tip(`Weight of \\(A\\) is opposite side \\(BC\\)!`)
+        + Answer(`\\(I=(6,4)\\)`)
+  },
+
+  {
+    id: 'W12', title: 'Angle Bisector by Inclination / 用傾角求角平分線',
+    topic: 'incentre', topicLabel: '內心與傾角', difficulty: 3, type: 'SA',
+    zh: Given(`兩邊在 \\(AB:y=0\\) 及 \\(AC:y=\\dfrac{3}{4}x\\) 上，\\(A=(0,0)\\)。\\(AI\\) 是 \\(\\angle A\\) 的角平分線`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(AC\\) 的傾角 \\(\\theta\\) 的 \\(\\tan\\theta\\)。`,
+          `<strong>(b)</strong> 求 \\(AI\\) 的斜率。`,
+          `<strong>(c)</strong> 寫出 \\(AI\\) 的方程。`
+        ]),
+    en: Given(`\\(AB:y=0,\\ AC:y=\\dfrac{3}{4}x,\\ A=(0,0)\\); \\(AI\\) bisects \\(\\angle A\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(\\tan\\theta\\) (inclination of \\(AC\\)).`,
+          `<strong>(b)</strong> Slope of \\(AI\\)?`,
+          `<strong>(c)</strong> Equation of \\(AI\\)?`
+        ]),
+    solZh: Step('a', `直接由斜率讀出：`) + Display(`\\tan\\theta=\\frac{3}{4}`)
+        + Step('b', `用 3-4-5 三角形：\\(\\sin\\theta=\\dfrac{3}{5},\\ \\cos\\theta=\\dfrac{4}{5}\\)。半角公式：`)
+        + Display(`\\tan\\frac{\\theta}{2}=\\frac{\\sin\\theta}{1+\\cos\\theta}=\\frac{3/5}{1+4/5}=\\frac{3/5}{9/5}=\\frac{1}{3}`)
+        + Step('c', `過原點 \\(A=(0,0)\\)：`) + Display(`AI:\\ y=\\frac{1}{3}x`)
+        + Answer(`<strong>(a)</strong> \\(\\tan\\theta=\\dfrac{3}{4}\\) &nbsp;|&nbsp; <strong>(b)</strong> 斜率 \\(=\\dfrac{1}{3}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(y=\\dfrac{1}{3}x\\)`),
+    solEn: Step('a', `From slope:`) + Display(`\\tan\\theta=\\frac{3}{4}`)
+        + Step('b', `3-4-5 triangle: \\(\\sin\\theta=\\dfrac{3}{5},\\cos\\theta=\\dfrac{4}{5}\\). Half-angle:`)
+        + Display(`\\tan\\frac{\\theta}{2}=\\frac{3/5}{9/5}=\\frac{1}{3}`)
+        + Step('c', `Through origin:`) + Display(`AI:\\ y=\\frac{1}{3}x`)
+        + Answer(`<strong>(a)</strong> \\(\\dfrac{3}{4}\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(\\dfrac{1}{3}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(y=\\dfrac{1}{3}x\\)`)
+  },
+
+  {
+    id: 'W13', title: 'Centroid Audit from Two Parabolas / 兩條拋物線的形心審核',
+    topic: 'centroid', topicLabel: '形心與二次函數', difficulty: 4, type: 'SA',
+    zh: Given(`\\(f(x)=x^2-2kx+4k-3\\)。\\(P\\) = \\(y=f(x)\\) 的頂點；\\(Q\\) = \\(y=f(x-6)-4\\) 的頂點；\\(R=(0,1)\\)；\\(G\\) 是 \\(\\triangle PQR\\) 的形心`)
+        + Parts([
+          `<strong>(a)</strong> 以 \\(k\\) 表示 \\(P,Q,G\\)。`,
+          `<strong>(b)</strong> 若 \\(G\\) 在 \\(y\\)-軸上，求 \\(k\\)。`,
+          `<strong>(c)</strong> 求 \\(\\triangle PGR:\\triangle PQR\\) 的面積比。`,
+          `<strong>(d)</strong> 判斷：「因為 \\(G\\) 是形心，所以 \\(PG\\perp QR\\)」是否正確。`
+        ]),
+    en: Given(`\\(f(x)=x^2-2kx+4k-3\\); \\(P\\) = vertex of \\(y=f(x)\\); \\(Q\\) = vertex of \\(y=f(x-6)-4\\); \\(R=(0,1)\\); \\(G\\) is centroid`)
+        + Parts([
+          `<strong>(a)</strong> Express \\(P,Q,G\\) in terms of \\(k\\).`,
+          `<strong>(b)</strong> If \\(G\\) is on the \\(y\\)-axis, find \\(k\\).`,
+          `<strong>(c)</strong> Find ratio \\(\\triangle PGR:\\triangle PQR\\).`,
+          `<strong>(d)</strong> Decide: "Since \\(G\\) is centroid, \\(PG\\perp QR\\)" — correct?`
+        ]),
+    solZh: Step('a', `配方：\\(f(x)=(x-k)^2+(-k^2+4k-3)\\)`)
+        + Display(`P=(k,\\ -k^2+4k-3)`)
+        + `<p class="mb-2">右移 6 下移 4：</p>`
+        + Display(`Q=(k+6,\\ -k^2+4k-7)`)
+        + `<p class="mb-2">形心：</p>`
+        + Display(`G=\\left(\\frac{2k+6}{3},\\frac{-2k^2+8k-9}{3}\\right)`)
+        + Step('b', `\\(G\\) 的 \\(x\\)-坐標 = 0：`)
+        + Display(`\\frac{2k+6}{3}=0\\quad\\Longrightarrow\\quad k=-3`)
+        + Step('c', `形心將中線分 \\(2:1\\)，\\(\\triangle PGR\\) 與 \\(\\triangle PQR\\) 同底 \\(PR\\)，高比 \\(1:3\\)：`)
+        + Display(`\\triangle PGR:\\triangle PQR=1:3`)
+        + Step('d', `形心只在中線上，<strong>沒有</strong>垂直性質！垂直性質屬於垂心。`)
+        + Tip(`不要把形心和垂心混淆——它們的幾何意義完全不同。`)
+        + Answer(`<strong>(b)</strong> \\(k=-3\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(1:3\\) &nbsp;|&nbsp; <strong>(d)</strong> 不正確`),
+    solEn: Step('a', `Complete the square:`)
+        + Display(`P=(k,\\ -k^2+4k-3),\\quad Q=(k+6,\\ -k^2+4k-7)`)
+        + Display(`G=\\left(\\frac{2k+6}{3},\\frac{-2k^2+8k-9}{3}\\right)`)
+        + Step('b', Display(`\\frac{2k+6}{3}=0\\Rightarrow k=-3`))
+        + Step('c', `Median ratio \\(2:1\\) → height ratio \\(1:3\\):`)
+        + Display(`\\triangle PGR:\\triangle PQR=1:3`)
+        + Step('d', `Centroid is on medians, NOT related to perpendicularity (that's orthocentre).`)
+        + Answer(`<strong>(b)</strong> \\(k=-3\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(1:3\\) &nbsp;|&nbsp; <strong>(d)</strong> Incorrect`)
+  },
+
+  {
+    id: 'W14', title: 'Six Equal-Area Panels Proof / 六等面積證明題',
+    topic: 'centroid', topicLabel: '形心與面積', difficulty: 3, type: 'Proof',
+    zh: Given(`\\(A=(0,0),\\ B=(18,0),\\ C=(6,12)\\)。中線交於 \\(G\\)，\\(F\\) 是 \\(AB\\) 的中點`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(G\\) 和 \\(F\\)。`,
+          `<strong>(b)</strong> 證明 \\(\\triangle AGF\\) 與 \\(\\triangle BGF\\) 面積相等。`,
+          `<strong>(c)</strong> 解釋為何中線把三角形分成 6 個等面積。`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(18,0),\\ C=(6,12)\\); medians meet at \\(G\\); \\(F\\) = midpoint of \\(AB\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(G,F\\).`,
+          `<strong>(b)</strong> Prove \\(\\triangle AGF\\) and \\(\\triangle BGF\\) have equal areas.`,
+          `<strong>(c)</strong> Explain why medians give 6 equal-area triangles.`
+        ]),
+    solZh: Step('a', `形心與中點：`)
+        + Display(`G=\\left(\\frac{0+18+6}{3},\\frac{0+0+12}{3}\\right)=(8,4)`)
+        + Display(`F=\\left(\\frac{0+18}{2},0\\right)=(9,0)`)
+        + Step('b', `\\(F\\) 是 \\(AB\\) 中點 → \\(AF=FB\\)。<br>兩三角形以同一直線 \\(AB\\) 為底，從 \\(G\\) 到 \\(AB\\) 高相同。<br>同底同高 → <strong>面積相等</strong>。`)
+        + Step('c', `每條中線把三角形切成兩個等面積（中點令底相等，並有共同的對面頂點高）。三條中線都這樣切，配合形心結構，最終形成 <strong>6 個等面積</strong>小三角形。`)
+        + Tip(`六等面積不是神秘公式，而是「中點 + 同高」反覆使用的結果。`)
+        + Answer(`<strong>(a)</strong> \\(G=(8,4),\\ F=(9,0)\\) &nbsp;|&nbsp; <strong>(b)(c)</strong> 已證明`),
+    solEn: Step('a', Display(`G=(8,4),\\quad F=(9,0)`))
+        + Step('b', `\\(AF=FB\\); both triangles share line \\(AB\\) and same height from \\(G\\) → <strong>equal areas</strong>.`)
+        + Step('c', `Each median splits triangle into 2 equal-area parts (equal bases via midpoint + same opposite-vertex height). All 3 medians together → <strong>6 equal-area triangles</strong>.`)
+        + Answer(`<strong>(a)</strong> \\(G=(8,4),\\ F=(9,0)\\) &nbsp;|&nbsp; <strong>(b)(c)</strong> Proved`)
+  },
+
+  {
+    id: 'W15', title: 'Line-Bounded Triangle and Orthocentre / 三條直線圍成三角形與垂心',
+    topic: 'mixed', topicLabel: '垂心、形心', difficulty: 4, type: 'SA',
+    zh: Given(`三角形由 \\(L_1:y=0,\\ L_2:y=2x+4,\\ L_3:y=-x+k\\) 圍成。<br>\\(A=L_1\\cap L_2,\\ B=L_1\\cap L_3,\\ C=L_2\\cap L_3\\)。垂心 \\(x\\)-坐標 = 2`)
+        + Parts([
+          `<strong>(a)</strong> 以 \\(k\\) 表示 \\(A,B,C\\)。`,
+          `<strong>(b)</strong> 求 \\(k\\)。`,
+          `<strong>(c)</strong> 求形心 \\(G\\)。`
+        ]),
+    en: Given(`Triangle bounded by \\(L_1:y=0,\\ L_2:y=2x+4,\\ L_3:y=-x+k\\); orthocentre \\(x\\)-coord = 2`)
+        + Parts([
+          `<strong>(a)</strong> Express \\(A,B,C\\) in \\(k\\).`,
+          `<strong>(b)</strong> Find \\(k\\).`,
+          `<strong>(c)</strong> Find centroid \\(G\\).`
+        ]),
+    solZh: Step('a', `逐一求交點：`)
+        + `<p class="mb-1"><strong>\\(A=L_1\\cap L_2\\)：</strong>令 \\(y=0\\)，\\(0=2x+4 \\Rightarrow x=-2\\)</p>`
+        + Display(`A=(-2,0)`)
+        + `<p class="mb-1"><strong>\\(B=L_1\\cap L_3\\)：</strong>令 \\(y=0\\)，\\(x=k\\)</p>`
+        + Display(`B=(k,0)`)
+        + `<p class="mb-1"><strong>\\(C=L_2\\cap L_3\\)：</strong>\\(2x+4=-x+k\\Rightarrow x=\\dfrac{k-4}{3}\\)</p>`
+        + Display(`C=\\left(\\frac{k-4}{3},\\frac{2k+4}{3}\\right)`)
+        + Step('b', `\\(AB\\) 在 \\(x\\) 軸上 → \\(C\\) 的高線是垂直線 \\(x=\\dfrac{k-4}{3}\\)。垂心在此高線上：`)
+        + Display(`\\frac{k-4}{3}=2\\quad\\Longrightarrow\\quad k=10`)
+        + Step('c', `當 \\(k=10\\)：\\(A=(-2,0),\\ B=(10,0),\\ C=(2,8)\\)`)
+        + Display(`G=\\left(\\frac{-2+10+2}{3},\\frac{0+0+8}{3}\\right)=\\left(\\frac{10}{3},\\frac{8}{3}\\right)`)
+        + Answer(`<strong>(b)</strong> \\(k=10\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(G=\\left(\\dfrac{10}{3},\\dfrac{8}{3}\\right)\\)`),
+    solEn: Step('a', `Find intersections:`)
+        + Display(`A=(-2,0),\\quad B=(k,0),\\quad C=\\left(\\frac{k-4}{3},\\frac{2k+4}{3}\\right)`)
+        + Step('b', `\\(AB\\) horizontal → altitude from \\(C\\) is \\(x=\\dfrac{k-4}{3}\\):`)
+        + Display(`\\frac{k-4}{3}=2\\Rightarrow k=10`)
+        + Step('c', Display(`G=\\left(\\frac{10}{3},\\frac{8}{3}\\right)`))
+        + Answer(`<strong>(b)</strong> \\(k=10\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(G=\\left(\\dfrac{10}{3},\\dfrac{8}{3}\\right)\\)`)
+  },
+
+  {
+    id: 'W16', title: 'Incentre Route with Parallel Line / 內心路線與平行線',
+    topic: 'incentre', topicLabel: '內心、斜率與平行線', difficulty: 4, type: 'SA',
+    zh: Given(`\\(AB:y=0,\\ AC:y=\\dfrac{3}{4}x,\\ B=(20,0)\\)，\\(BC\\) 垂直於 \\(x\\) 軸；\\(L\\parallel AC\\) 過 \\(I\\) 交 \\(BC\\) 於 \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(C\\)。`,
+          `<strong>(b)</strong> 求 \\(\\angle A\\) 的角平分線方程。`,
+          `<strong>(c)</strong> 求內心 \\(I\\)。`,
+          `<strong>(d)</strong> 求 \\(D\\)。`
+        ]),
+    en: Given(`\\(AB:y=0,\\ AC:y=\\dfrac{3}{4}x,\\ B=(20,0)\\); \\(BC\\) vertical; \\(L\\parallel AC\\) through \\(I\\) meets \\(BC\\) at \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(C\\).`,
+          `<strong>(b)</strong> Bisector of \\(\\angle A\\)?`,
+          `<strong>(c)</strong> Incentre \\(I\\)?`,
+          `<strong>(d)</strong> Find \\(D\\).`
+        ]),
+    solZh: Step('a', `\\(BC:x=20\\)；代入 \\(AC\\)：\\(y=\\dfrac{3}{4}(20)=15\\)`)
+        + Display(`C=(20,15)`)
+        + Step('b', `用 3-4-5 三角形：\\(\\sin\\theta=\\dfrac{3}{5},\\cos\\theta=\\dfrac{4}{5}\\)`)
+        + Display(`\\tan\\frac{\\theta}{2}=\\frac{3/5}{9/5}=\\frac{1}{3}\\quad\\Rightarrow\\quad AI:y=\\frac{1}{3}x`)
+        + Step('c', `三邊長 \\(AB=20,\\ BC=15,\\ AC=25\\)（直角在 \\(B\\)）：`)
+        + Display(`r=\\frac{20+15-25}{2}=5`)
+        + `<p class="mb-1">\\(I\\) 的 \\(y\\) 坐標 \\(=5\\)，且在 \\(AI:y=\\dfrac{1}{3}x\\) 上：</p>`
+        + Display(`5=\\frac{1}{3}x\\Rightarrow x=15,\\quad I=(15,5)`)
+        + Step('d', `\\(L\\) 過 \\(I=(15,5)\\)，斜率 \\(\\dfrac{3}{4}\\)：\\(y-5=\\dfrac{3}{4}(x-15)\\)。代入 \\(x=20\\)：`)
+        + Display(`y=5+\\frac{3}{4}(5)=5+\\frac{15}{4}=\\frac{35}{4}`)
+        + Display(`D=\\left(20,\\frac{35}{4}\\right)`)
+        + Answer(`<strong>(a)</strong> \\(C=(20,15)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(y=\\dfrac{x}{3}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(I=(15,5)\\) &nbsp;|&nbsp; <strong>(d)</strong> \\(D=\\left(20,\\dfrac{35}{4}\\right)\\)`),
+    solEn: Step('a', Display(`C=(20,15)`))
+        + Step('b', Display(`AI:y=\\frac{1}{3}x`))
+        + Step('c', `Sides 20,15,25; \\(r=5\\):`) + Display(`I=(15,5)`)
+        + Step('d', Display(`D=\\left(20,\\frac{35}{4}\\right)`))
+        + Answer(`<strong>(a)</strong> \\((20,15)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(y=\\dfrac{x}{3}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\((15,5)\\) &nbsp;|&nbsp; <strong>(d)</strong> \\(\\left(20,\\dfrac{35}{4}\\right)\\)`)
+  },
+
+  {
+    id: 'W17', title: 'Three Centres Are Collinear, Not Equidistant / 三心共線不代表等距',
+    topic: 'mixed', topicLabel: '歐拉線', difficulty: 4, type: 'SA',
+    zh: Given(`\\(A=(0,0),\\ B=(8,0),\\ C=(2,6)\\)；外心 \\(O=(4,2)\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求垂心 \\(H\\)。`,
+          `<strong>(b)</strong> 求形心 \\(G\\)。`,
+          `<strong>(c)</strong> 檢查 \\(O,G,H\\) 是否共線。`,
+          `<strong>(d)</strong> 「\\(O,G,H\\) 共線 → \\(OG=GH\\)」是否正確？`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(8,0),\\ C=(2,6)\\); \\(O=(4,2)\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(H\\).`,
+          `<strong>(b)</strong> Find \\(G\\).`,
+          `<strong>(c)</strong> Are \\(O,G,H\\) collinear?`,
+          `<strong>(d)</strong> Is "collinear ⇒ \\(OG=GH\\)" correct?`
+        ]),
+    solZh: Step('a', `\\(AB\\) 水平 → \\(C\\) 高線 \\(x=2\\)。<br>\\(BC\\) 斜率 \\(\\dfrac{6-0}{2-8}=-1\\) → \\(A\\) 高線 \\(y=x\\)。<br>聯立：`)
+        + Display(`H=(2,2)`)
+        + Step('b', Display(`G=\\left(\\frac{0+8+2}{3},\\frac{0+0+6}{3}\\right)=\\left(\\frac{10}{3},2\\right)`))
+        + Step('c', `三點 \\(O=(4,2),\\ G=\\left(\\dfrac{10}{3},2\\right),\\ H=(2,2)\\) 都有 \\(y=2\\) → <strong>共線</strong>。`)
+        + Step('d', `計算距離：`)
+        + Display(`OG=4-\\frac{10}{3}=\\frac{2}{3},\\quad GH=\\frac{10}{3}-2=\\frac{4}{3}`)
+        + `<p class="mb-1">所以 \\(GH=2\\cdot OG\\)，即 <strong>\\(OG:GH=1:2\\)</strong>，<strong>不是 1:1</strong>！</p>`
+        + Tip(`歐拉線定理：\\(O,G,H\\) 共線且 \\(OG:GH=1:2\\)，<strong>不是三點等距</strong>！`)
+        + Answer(`<strong>(a)</strong> \\(H=(2,2)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(G=\\left(\\dfrac{10}{3},2\\right)\\) &nbsp;|&nbsp; <strong>(c)</strong> 共線 &nbsp;|&nbsp; <strong>(d)</strong> 不正確（比例 1:2）`),
+    solEn: Step('a', Display(`H=(2,2)`))
+        + Step('b', Display(`G=\\left(\\frac{10}{3},2\\right)`))
+        + Step('c', `All have \\(y=2\\) → <strong>collinear</strong>.`)
+        + Step('d', Display(`OG=\\frac{2}{3},\\quad GH=\\frac{4}{3}\\Rightarrow OG:GH=1:2`))
+        + Tip(`Euler line ratio is \\(1:2\\), not \\(1:1\\)!`)
+        + Answer(`<strong>(a)</strong> \\(H=(2,2)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(\\left(\\dfrac{10}{3},2\\right)\\) &nbsp;|&nbsp; <strong>(c)</strong> Yes &nbsp;|&nbsp; <strong>(d)</strong> Incorrect`)
+  },
+
+  {
+    id: 'W18', title: 'Isosceles Design with Fixed Centroid and Circumcentre / 固定形心與外心的等腰設計',
+    topic: 'mixed', topicLabel: '等腰、四心', difficulty: 4, type: 'SA',
+    zh: Given(`等腰三角形 \\(A=(-k,0),\\ B=(k,0),\\ C=(0,h)\\)，\\(k>0,h>0\\)；\\(G=(0,4),\\ O=(0,3)\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(h\\)。`,
+          `<strong>(b)</strong> 求 \\(k\\)。`,
+          `<strong>(c)</strong> 求垂心 \\(H\\)。`,
+          `<strong>(d)</strong> 判斷 \\(O,G,H\\) 是否共線，求 \\(OG:GH\\)。`
+        ]),
+    en: Given(`Isosceles \\(A=(-k,0),\\ B=(k,0),\\ C=(0,h)\\); \\(G=(0,4),\\ O=(0,3)\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(h\\).`,
+          `<strong>(b)</strong> Find \\(k\\).`,
+          `<strong>(c)</strong> Find \\(H\\).`,
+          `<strong>(d)</strong> Check collinear and find \\(OG:GH\\).`
+        ]),
+    solZh: Step('a', `形心：\\(G=\\left(0,\\dfrac{h}{3}\\right)=(0,4)\\)：`)
+        + Display(`\\frac{h}{3}=4\\Rightarrow h=12`)
+        + Step('b', `\\(O=(0,3)\\) 滿足 \\(OA^2=OC^2\\)：`)
+        + Display(`k^2+3^2=(12-3)^2`)
+        + Display(`k^2+9=81\\Rightarrow k^2=72\\Rightarrow k=6\\sqrt{2}`)
+        + Step('c', `用歐拉線 \\(\\vec{OH}=3\\vec{OG}\\)：`)
+        + Display(`\\vec{OG}=(0,1),\\quad \\vec{OH}=(0,3),\\quad H=(0,6)`)
+        + Step('d', `三點 \\(O=(0,3),G=(0,4),H=(0,6)\\) 都在 \\(y\\)-軸上 → 共線。`)
+        + Display(`OG=1,\\quad GH=2\\Rightarrow OG:GH=1:2`)
+        + Answer(`<strong>(a)</strong> \\(h=12\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(k=6\\sqrt{2}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(H=(0,6)\\) &nbsp;|&nbsp; <strong>(d)</strong> 共線，比例 \\(1:2\\)`),
+    solEn: Step('a', Display(`h=12`))
+        + Step('b', Display(`k^2+9=81\\Rightarrow k=6\\sqrt{2}`))
+        + Step('c', `Euler line: \\(\\vec{OH}=3\\vec{OG}=(0,3)\\):`) + Display(`H=(0,6)`)
+        + Step('d', Display(`OG:GH=1:2`))
+        + Answer(`<strong>(a)</strong> \\(12\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(6\\sqrt{2}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\((0,6)\\) &nbsp;|&nbsp; <strong>(d)</strong> Yes, \\(1:2\\)`)
+  },
+
+  {
+    id: 'W19', title: 'Balance Sensor and Six Display Panels / 平衡感應器與六塊展板',
+    topic: 'centroid', topicLabel: '形心、面積', difficulty: 3, type: 'SA',
+    zh: Given(`三角形展板 \\(A=(2,1),\\ B=(10,1),\\ C=(4,7)\\)；\\(D\\) 是 \\(BC\\) 中點；感應器在 \\(G=\\left(\\dfrac{16}{3},3\\right)\\)`)
+        + Parts([
+          `<strong>(a)</strong> 驗證 \\(G\\) 是形心。`,
+          `<strong>(b)</strong> 驗證 \\(AG:GD=2:1\\)。`,
+          `<strong>(c)</strong> 三條中線分成 6 塊，求每塊面積。`
+        ]),
+    en: Given(`Board \\(A=(2,1),\\ B=(10,1),\\ C=(4,7)\\); \\(D\\) midpoint of \\(BC\\); sensor at \\(G=\\left(\\dfrac{16}{3},3\\right)\\)`)
+        + Parts([
+          `<strong>(a)</strong> Verify \\(G\\) is centroid.`,
+          `<strong>(b)</strong> Verify \\(AG:GD=2:1\\).`,
+          `<strong>(c)</strong> Area per piece (6 pieces).`
+        ]),
+    solZh: Step('a', `計算三點平均：`)
+        + Display(`\\left(\\frac{2+10+4}{3},\\frac{1+1+7}{3}\\right)=\\left(\\frac{16}{3},3\\right)\\ \\checkmark`)
+        + Step('b', `中點 \\(D=\\left(\\dfrac{10+4}{2},\\dfrac{1+7}{2}\\right)=(7,4)\\)`)
+        + Display(`\\vec{AG}=\\left(\\frac{10}{3},2\\right),\\quad \\vec{GD}=\\left(\\frac{5}{3},1\\right)`)
+        + `<p class="mb-1">明顯 \\(\\vec{AG}=2\\vec{GD}\\)，故 \\(AG:GD=2:1\\) \\(\\checkmark\\)</p>`
+        + Step('c', `底 \\(AB=8\\)，高 \\(=6\\)：\\(\\text{面積}=\\dfrac{1}{2}(8)(6)=24\\)`)
+        + Display(`\\text{每塊面積}=\\frac{24}{6}=4`)
+        + Answer(`<strong>(a)(b)</strong> 已驗證 &nbsp;|&nbsp; <strong>(c)</strong> 每塊面積 \\(=4\\)`),
+    solEn: Step('a', `Average matches \\(G\\) ✓`)
+        + Step('b', Display(`\\vec{AG}=2\\vec{GD}\\ \\checkmark`))
+        + Step('c', Display(`\\text{Area}=24,\\quad \\text{each}=\\frac{24}{6}=4`))
+        + Answer(`<strong>(c)</strong> Each \\(=4\\)`)
+  },
+
+  {
+    id: 'W20', title: 'Security Camera Equal-Distance Point / 保安鏡頭等距點',
+    topic: 'circumcentre', topicLabel: '外心、等腰', difficulty: 3, type: 'SA',
+    zh: Given(`三入口 \\(A=(1,1),\\ B=(9,1),\\ C=(5,7)\\)；鏡頭 \\(O\\) 到三點等距`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(O\\)。`,
+          `<strong>(b)</strong> 為何 \\(\\triangle OAB\\) 是等腰？`,
+          `<strong>(c)</strong> \\(O\\) 是否一定在三角形內？`
+        ]),
+    en: Given(`Entrances \\(A=(1,1),\\ B=(9,1),\\ C=(5,7)\\); camera \\(O\\) equidistant`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(O\\).`,
+          `<strong>(b)</strong> Why \\(\\triangle OAB\\) isosceles?`,
+          `<strong>(c)</strong> Always inside?`
+        ]),
+    solZh: Step('a', `\\(A,B\\) 對稱於 \\(x=5\\) → \\(O=(5,y)\\)。用 \\(OA=OC\\)：`)
+        + Display(`(5-1)^2+(y-1)^2=(y-7)^2`)
+        + Display(`16+(y-1)^2=(y-7)^2\\Rightarrow 12y=32\\Rightarrow y=\\frac{8}{3}`)
+        + Display(`O=\\left(5,\\frac{8}{3}\\right)`)
+        + Step('b', `\\(O\\) 是外心 → \\(OA=OB\\) → 等腰。`)
+        + Step('c', `本題 \\(O\\) 在三角形內，但<strong>不一定</strong>！鈍角三角形外心會在外部。`)
+        + Answer(`<strong>(a)</strong> \\(O=\\left(5,\\dfrac{8}{3}\\right)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(OA=OB\\) &nbsp;|&nbsp; <strong>(c)</strong> 本題在內，但不一定`),
+    solEn: Step('a', Display(`O=\\left(5,\\frac{8}{3}\\right)`))
+        + Step('b', `\\(OA=OB\\) → isosceles.`)
+        + Step('c', `Inside this time; obtuse triangles have \\(O\\) outside.`)
+        + Answer(`<strong>(a)</strong> \\(\\left(5,\\dfrac{8}{3}\\right)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(OA=OB\\) &nbsp;|&nbsp; <strong>(c)</strong> Not always`)
+  },
+
+  {
+    id: 'W21', title: 'Rescue Signal Outside the Triangle / 三角形外的救援訊號',
+    topic: 'orthocentre', topicLabel: '鈍角三角形垂心', difficulty: 3, type: 'SA',
+    zh: Given(`地圖上 \\(A=(0,0),\\ B=(10,0),\\ C=(4,3)\\)；訊號點 \\(H\\) 是垂心`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(H\\)。`,
+          `<strong>(b)</strong> \\(H\\) 是否在三角形內？`,
+          `<strong>(c)</strong> 反映哪一種角形？`
+        ]),
+    en: Given(`Map: \\(A=(0,0),\\ B=(10,0),\\ C=(4,3)\\); \\(H\\) = orthocentre`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(H\\).`,
+          `<strong>(b)</strong> Inside?`,
+          `<strong>(c)</strong> Type of triangle?`
+        ]),
+    solZh: Step('a', `\\(AB\\) 水平 → \\(C\\) 高線 \\(x=4\\)。<br>\\(BC\\) 斜率 \\(\\dfrac{3-0}{4-10}=-\\dfrac{1}{2}\\) → \\(A\\) 高線斜率 \\(2\\)：\\(y=2x\\)`)
+        + Display(`x=4\\Rightarrow y=8\\Rightarrow H=(4,8)`)
+        + Step('b', `三角形最高點 \\(C\\) 的 \\(y=3\\)，但 \\(H\\) 的 \\(y=8\\) → <strong>在外部</strong>。`)
+        + Step('c', `垂心在外 → <strong>鈍角三角形</strong>（這裡 \\(\\angle C\\) 是鈍角）。`)
+        + Answer(`<strong>(a)</strong> \\(H=(4,8)\\) &nbsp;|&nbsp; <strong>(b)</strong> 在外部 &nbsp;|&nbsp; <strong>(c)</strong> 鈍角三角形`),
+    solEn: Step('a', Display(`H=(4,8)`))
+        + Step('b', `\\(H\\) has \\(y=8>3\\) → <strong>outside</strong>.`)
+        + Step('c', `Orthocentre outside → <strong>obtuse triangle</strong>.`)
+        + Answer(`<strong>(a)</strong> \\((4,8)\\) &nbsp;|&nbsp; <strong>(b)</strong> Outside &nbsp;|&nbsp; <strong>(c)</strong> Obtuse`)
+  },
+
+  {
+    id: 'W22', title: 'Emergency Road Parallel to a Side / 平行於邊的緊急道路',
+    topic: 'orthocentre', topicLabel: '垂心與平行線', difficulty: 3, type: 'SA',
+    zh: Given(`\\(A=(0,0),\\ B=(9,0),\\ C=(3,6)\\)；垂心 \\(H\\)`)
+        + Q(`求過 \\(H\\) 且<strong>平行於 \\(BC\\)</strong> 的道路方程。`),
+    en: Given(`\\(A=(0,0),\\ B=(9,0),\\ C=(3,6)\\); orthocentre \\(H\\)`)
+        + Q(`Find equation of road through \\(H\\) <strong>parallel to \\(BC\\)</strong>.`),
+    solZh: Step(1, `求 \\(H\\)：\\(AB\\) 水平 → \\(C\\) 高線 \\(x=3\\)。<br>\\(AC\\) 斜率 \\(2\\) → \\(B\\) 高線斜率 \\(-\\dfrac{1}{2}\\)：\\(y=-\\dfrac{1}{2}(x-9)\\)`)
+        + Display(`x=3\\Rightarrow y=3\\Rightarrow H=(3,3)`)
+        + Step(2, `\\(BC\\) 斜率：`)
+        + Display(`m_{BC}=\\frac{6-0}{3-9}=-1`)
+        + Step(3, `平行 → 同斜率 \\(-1\\)，過 \\(H=(3,3)\\)：`)
+        + Display(`y-3=-(x-3)\\Rightarrow x+y=6`)
+        + Answer(`\\(x+y=6\\)`),
+    solEn: Step(1, Display(`H=(3,3)`))
+        + Step(2, Display(`m_{BC}=-1`))
+        + Step(3, Display(`x+y=6`))
+        + Answer(`\\(x+y=6\\)`)
+  },
+
+  {
+    id: 'W23', title: 'Sensor Line Hidden in an Angle / 角度中藏住的感應線',
+    topic: 'incentre', topicLabel: '內心與傾角', difficulty: 4, type: 'SA',
+    zh: Given(`\\(AB:y=0,\\ AC:y=\\dfrac{5}{12}x,\\ A=(0,0),\\ B=(60,0)\\)，\\(BC\\) 垂直；\\(L\\parallel AC\\) 過 \\(I\\) 交 \\(BC\\) 於 \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(C\\)。`,
+          `<strong>(b)</strong> 求 \\(\\angle A\\) 角平分線。`,
+          `<strong>(c)</strong> 求 \\(I\\)。`,
+          `<strong>(d)</strong> 求 \\(D\\)。`
+        ]),
+    en: Given(`\\(AB:y=0,\\ AC:y=\\dfrac{5}{12}x,\\ B=(60,0)\\); \\(BC\\) vertical; \\(L\\parallel AC\\) through \\(I\\) meets \\(BC\\) at \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(C\\).`,
+          `<strong>(b)</strong> Bisector of \\(\\angle A\\)?`,
+          `<strong>(c)</strong> Find \\(I\\).`,
+          `<strong>(d)</strong> Find \\(D\\).`
+        ]),
+    solZh: Step('a', `\\(BC:x=60\\)；\\(y_C=\\dfrac{5}{12}(60)=25\\)`)
+        + Display(`C=(60,25)`)
+        + Step('b', `用 5-12-13：\\(\\sin\\theta=\\dfrac{5}{13},\\cos\\theta=\\dfrac{12}{13}\\)`)
+        + Display(`\\tan\\frac{\\theta}{2}=\\frac{5/13}{25/13}=\\frac{1}{5}\\Rightarrow AI:y=\\frac{1}{5}x`)
+        + Step('c', `三邊長 \\(60,25,65\\)（直角在 \\(B\\)）：`)
+        + Display(`r=\\frac{60+25-65}{2}=10`)
+        + `<p class="mb-1">\\(I\\) 的 \\(y=10\\) 且 \\(y=\\dfrac{x}{5}\\)：</p>`
+        + Display(`I=(50,10)`)
+        + Step('d', `\\(L\\) 過 \\((50,10)\\)，斜率 \\(\\dfrac{5}{12}\\)；代入 \\(x=60\\)：`)
+        + Display(`y-10=\\frac{5}{12}(60-50)=\\frac{25}{6}\\Rightarrow y=\\frac{85}{6}`)
+        + Display(`D=\\left(60,\\frac{85}{6}\\right)`)
+        + Answer(`<strong>(a)</strong> \\((60,25)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(y=\\dfrac{x}{5}\\) &nbsp;|&nbsp; <strong>(c)</strong> \\((50,10)\\) &nbsp;|&nbsp; <strong>(d)</strong> \\(\\left(60,\\dfrac{85}{6}\\right)\\)`),
+    solEn: Step('a', Display(`C=(60,25)`))
+        + Step('b', Display(`AI:y=\\frac{x}{5}`))
+        + Step('c', Display(`r=10,\\quad I=(50,10)`))
+        + Step('d', Display(`D=\\left(60,\\frac{85}{6}\\right)`))
+        + Answer(`As above.`)
+  },
+
+  {
+    id: 'W24', title: 'Is the Safety Point Really the Incentre? / 安全點真的是內心嗎？',
+    topic: 'incentre', topicLabel: '內心審核', difficulty: 2, type: 'Audit',
+    zh: Given(`直角三角形 \\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\)；學生稱 \\(P=\\left(\\dfrac{8}{3},2\\right)\\) 是內心`)
+        + Q(`判斷正誤；若不正確，求真正內心。`),
+    en: Given(`Right triangle \\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\); student claims \\(P=\\left(\\dfrac{8}{3},2\\right)\\) is incentre`)
+        + Q(`Check; if wrong, find true \\(I\\).`),
+    solZh: Step(1, `驗證 \\(P\\) 的身份：三點平均 \\(=\\left(\\dfrac{8}{3},2\\right)=P\\) → \\(P\\) 是<strong>形心</strong>，不是內心！`)
+        + Step(2, `驗證內心要等距三邊：`)
+        + `<p class="mb-1">\\(P\\) 到 \\(AB\\)（\\(x\\) 軸）距離 \\(=2\\)；到 \\(AC\\)（\\(y\\) 軸）距離 \\(=\\dfrac{8}{3}\\)。<strong>不相等</strong> → 不是內心。</p>`
+        + Step(3, `求真正內心：邊長 \\(6,8,10\\)：`)
+        + Display(`r=\\frac{6+8-10}{2}=2,\\quad I=(2,2)`)
+        + Tip(`「看起來在中央」是錯覺，必須以<strong>定義</strong>驗證！`)
+        + Answer(`聲稱<strong>錯誤</strong>。\\(P\\) 是形心；真正內心 \\(I=(2,2)\\)`),
+    solEn: Step(1, `\\(P\\) is the <strong>centroid</strong>, not incentre!`)
+        + Step(2, `Distance to \\(x\\)-axis \\(=2\\); to \\(y\\)-axis \\(=\\dfrac{8}{3}\\). Not equal → not incentre.`)
+        + Step(3, Display(`r=2,\\quad I=(2,2)`))
+        + Answer(`Wrong claim. True \\(I=(2,2)\\).`)
+  },
+
+  {
+    id: 'W25', title: 'Recovering the Emergency Point from a Report / 從報告反求垂心',
+    topic: 'mixed', topicLabel: '歐拉線', difficulty: 3, type: 'SA',
+    zh: Given(`非等邊三角形：\\(O=(3,1),\\ G=\\left(\\dfrac{8}{3},\\dfrac{4}{3}\\right)\\)`)
+        + Q(`用歐拉線求垂心 \\(H\\)，並判斷 \\(G\\) 是否 \\(OH\\) 的中點。`),
+    en: Given(`Non-equilateral: \\(O=(3,1),\\ G=\\left(\\dfrac{8}{3},\\dfrac{4}{3}\\right)\\)`)
+        + Q(`Find \\(H\\) using Euler line; is \\(G\\) midpoint of \\(OH\\)?`),
+    solZh: Step(1, `歐拉線向量關係：`)
+        + Display(`\\vec{OH}=3\\vec{OG}`)
+        + Step(2, `計算 \\(\\vec{OG}\\)：`)
+        + Display(`\\vec{OG}=\\left(\\frac{8}{3}-3,\\frac{4}{3}-1\\right)=\\left(-\\frac{1}{3},\\frac{1}{3}\\right)`)
+        + Step(3, `求 \\(H\\)：`)
+        + Display(`\\vec{OH}=3\\vec{OG}=(-1,1),\\quad H=(3,1)+(-1,1)=(2,2)`)
+        + Step(4, `\\(OG:GH=1:2\\) → \\(G\\) <strong>不是</strong> \\(OH\\) 的中點！`)
+        + Answer(`\\(H=(2,2)\\)；\\(G\\) 不是 \\(OH\\) 中點`),
+    solEn: Step(1, Display(`\\vec{OH}=3\\vec{OG}=(-1,1)`))
+        + Step(2, Display(`H=(2,2)`))
+        + Step(3, `\\(OG:GH=1:2\\) → \\(G\\) is NOT midpoint!`)
+        + Answer(`\\(H=(2,2)\\); not midpoint`)
+  },
+
+  {
+    id: 'W26', title: 'Delivery Path or Angle Bisector? / 送貨路線是否角平分線？',
+    topic: 'incentre', topicLabel: '角平分線定理', difficulty: 3, type: 'SA',
+    zh: Given(`倉庫 \\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\)；從 \\(A\\) 出發的角平分線交 \\(BC\\) 於 \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(AB\\) 和 \\(AC\\)。`,
+          `<strong>(b)</strong> 求 \\(BD:DC\\)。`,
+          `<strong>(c)</strong> 求 \\(D\\) 的坐標。`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\); bisector from \\(A\\) meets \\(BC\\) at \\(D\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(AB,AC\\).`,
+          `<strong>(b)</strong> Find \\(BD:DC\\).`,
+          `<strong>(c)</strong> Find \\(D\\).`
+        ]),
+    solZh: Step('a', `\\(AB=14;\\ AC=\\sqrt{25+144}=13\\)`)
+        + Step('b', `角平分線定理：`)
+        + Display(`\\frac{BD}{DC}=\\frac{AB}{AC}=\\frac{14}{13}`)
+        + Step('c', `\\(D\\) 將 \\(BC\\) 分 \\(14:13\\)，由分點公式：`)
+        + Display(`D=\\frac{13B+14C}{27}=\\left(\\frac{13(14)+14(5)}{27},\\frac{14(12)}{27}\\right)`)
+        + Display(`D=\\left(\\frac{252}{27},\\frac{168}{27}\\right)=\\left(\\frac{28}{3},\\frac{56}{9}\\right)`)
+        + Tip(`角平分線定理 \\(\\dfrac{BD}{DC}=\\dfrac{AB}{AC}\\)：<strong>同側對應同側</strong>，不要反轉！`)
+        + Answer(`<strong>(a)</strong> \\(AB=14,\\ AC=13\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(14:13\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(D=\\left(\\dfrac{28}{3},\\dfrac{56}{9}\\right)\\)`),
+    solEn: Step('a', `\\(AB=14, AC=13\\)`)
+        + Step('b', Display(`BD:DC=14:13`))
+        + Step('c', Display(`D=\\left(\\frac{28}{3},\\frac{56}{9}\\right)`))
+        + Answer(`As above.`)
+  },
+
+  {
+    id: 'W27', title: 'Touch Point Audit on the Base / 底邊切點審核',
+    topic: 'incentre', topicLabel: '內切圓切點', difficulty: 3, type: 'SA',
+    zh: Given(`\\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\)；內心 \\(I=(6,4)\\)；內切圓在 \\(AB\\) 切於 \\(T\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(T\\)。`,
+          `<strong>(b)</strong> 驗證 \\(AT=s-a\\)（\\(a=BC\\)，\\(s\\) 為半周長）。`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(14,0),\\ C=(5,12)\\); \\(I=(6,4)\\); incircle touches \\(AB\\) at \\(T\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(T\\).`,
+          `<strong>(b)</strong> Verify \\(AT=s-a\\).`
+        ]),
+    solZh: Step('a', `\\(AB\\) 是 \\(x\\) 軸 → 切點 = \\(I\\) 的垂足：`)
+        + Display(`T=(6,0),\\quad AT=6`)
+        + Step('b', `三邊長 \\(BC=15,CA=13,AB=14\\)：半周長 \\(s=\\dfrac{15+13+14}{2}=21\\)`)
+        + Display(`s-a=21-15=6=AT\\ \\checkmark`)
+        + Answer(`<strong>(a)</strong> \\(T=(6,0)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(AT=s-a=6\\)（已驗證）`),
+    solEn: Step('a', Display(`T=(6,0),\\ AT=6`))
+        + Step('b', Display(`s=21,\\ s-a=6=AT\\ \\checkmark`))
+        + Answer(`Verified.`)
+  },
+
+  {
+    id: 'W28', title: 'Tracking Three Centres on One Vertical Line / 三心在同一直線上的追蹤',
+    topic: 'mixed', topicLabel: '等腰、四心', difficulty: 4, type: 'SA',
+    zh: Given(`等腰標誌 \\(A=(2,0),\\ B=(10,0),\\ C=(6,8)\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求外心 \\(O\\)。`,
+          `<strong>(b)</strong> 求垂心 \\(H\\)。`,
+          `<strong>(c)</strong> 求形心 \\(G\\)。`,
+          `<strong>(d)</strong> 驗證 \\(O,G,H\\) 共線及 \\(OG:GH\\)。`
+        ]),
+    en: Given(`Isosceles \\(A=(2,0),\\ B=(10,0),\\ C=(6,8)\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(O\\).`,
+          `<strong>(b)</strong> Find \\(H\\).`,
+          `<strong>(c)</strong> Find \\(G\\).`,
+          `<strong>(d)</strong> Verify collinearity and ratio.`
+        ]),
+    solZh: Step('a', `對稱軸 \\(x=6\\) → \\(O=(6,y)\\)。\\(OA=OC\\)：`)
+        + Display(`(6-2)^2+y^2=(y-8)^2\\Rightarrow 16=−16y+64\\Rightarrow y=3`)
+        + Display(`O=(6,3)`)
+        + Step('b', `\\(C\\) 高線 \\(x=6\\)；\\(BC\\) 斜率 \\(-2\\) → \\(A\\) 高線 \\(y=\\dfrac{1}{2}(x-2)\\)。代入 \\(x=6\\)：\\(y=2\\)`)
+        + Display(`H=(6,2)`)
+        + Step('c', Display(`G=\\left(\\frac{2+10+6}{3},\\frac{0+0+8}{3}\\right)=\\left(6,\\frac{8}{3}\\right)`))
+        + Step('d', `三點都在 \\(x=6\\) → 共線。`)
+        + Display(`OG=3-\\frac{8}{3}=\\frac{1}{3},\\quad GH=\\frac{8}{3}-2=\\frac{2}{3}`)
+        + Display(`OG:GH=1:2\\ \\checkmark`)
+        + Answer(`<strong>(a)</strong> \\(O=(6,3)\\) &nbsp;|&nbsp; <strong>(b)</strong> \\(H=(6,2)\\) &nbsp;|&nbsp; <strong>(c)</strong> \\(G=\\left(6,\\dfrac{8}{3}\\right)\\) &nbsp;|&nbsp; <strong>(d)</strong> 共線，\\(1:2\\)`),
+    solEn: Step('a', Display(`O=(6,3)`))
+        + Step('b', Display(`H=(6,2)`))
+        + Step('c', Display(`G=\\left(6,\\frac{8}{3}\\right)`))
+        + Step('d', Display(`OG:GH=1:2`))
+        + Answer(`As above.`)
+  },
+
+  {
+    id: 'W29', title: 'Median Route and Area Claim / 中線路線與面積聲稱',
+    topic: 'centroid', topicLabel: '形心、中線、面積', difficulty: 3, type: 'Audit',
+    zh: Given(`三角形公園 \\(A=(0,0),\\ B=(12,0),\\ C=(3,9)\\)；路線由 \\(A\\) 經 \\(G\\) 聲稱到 \\(BC\\) 中點`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(G\\)。`,
+          `<strong>(b)</strong> 驗證 \\(AG\\) 是否真的通過 \\(BC\\) 中點。`,
+          `<strong>(c)</strong> 求 \\(\\triangle BGC\\) 面積。`
+        ]),
+    en: Given(`Park \\(A=(0,0),\\ B=(12,0),\\ C=(3,9)\\); route \\(A\\to G\\) claims to reach midpoint of \\(BC\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(G\\).`,
+          `<strong>(b)</strong> Verify route reaches midpoint.`,
+          `<strong>(c)</strong> Area of \\(\\triangle BGC\\).`
+        ]),
+    solZh: Step('a', Display(`G=\\left(\\frac{0+12+3}{3},\\frac{0+0+9}{3}\\right)=(5,3)`))
+        + Step('b', `中點 \\(D=\\left(\\dfrac{15}{2},\\dfrac{9}{2}\\right)\\)。`)
+        + Display(`m_{AG}=\\frac{3}{5},\\quad m_{AD}=\\frac{9/2}{15/2}=\\frac{3}{5}`)
+        + `<p class="mb-1">斜率相等 → 三點共線 ✓</p>`
+        + Step('c', `\\(\\triangle ABC\\) 面積 \\(=\\dfrac{1}{2}(12)(9)=54\\)。形心連三頂點分 3 等面積：`)
+        + Display(`\\triangle BGC=\\frac{54}{3}=18`)
+        + Answer(`<strong>(a)</strong> \\(G=(5,3)\\) &nbsp;|&nbsp; <strong>(b)</strong> 是 &nbsp;|&nbsp; <strong>(c)</strong> \\(18\\)`),
+    solEn: Step('a', Display(`G=(5,3)`))
+        + Step('b', `Both slopes \\(=\\dfrac{3}{5}\\) ✓`)
+        + Step('c', Display(`\\triangle BGC=\\frac{54}{3}=18`))
+        + Answer(`<strong>(c)</strong> 18`)
+  },
+
+  {
+    id: 'W30', title: 'Equal Distance Is Not Equal Distance to Sides / 等距不是到邊等距',
+    topic: 'circumcentre', topicLabel: '外心 vs 內心', difficulty: 2, type: 'MC',
+    zh: Given(`\\(A=(0,0),\\ B=(6,0),\\ C=(0,8)\\)；\\(X=(3,4)\\) 到 \\(A,B,C\\) 距離相等`)
+        + Q(`下列哪一項最準確？`)
+        + MC([
+          `<strong>A.</strong> \\(X\\) 是內心，因為到三頂點等距。`,
+          `<strong>B.</strong> \\(X\\) 是外心，因為到三頂點等距。`,
+          `<strong>C.</strong> \\(X\\) 是形心，因為它在中央。`,
+          `<strong>D.</strong> \\(X\\) 是垂心，因為它在斜邊上。`
+        ]),
+    en: Given(`\\(A=(0,0),\\ B=(6,0),\\ C=(0,8)\\); \\(X=(3,4)\\) equidistant from vertices`)
+        + Q(`Most accurate?`)
+        + MC([
+          `<strong>A.</strong> Incentre (vertices equidistant)`,
+          `<strong>B.</strong> Circumcentre (vertices equidistant)`,
+          `<strong>C.</strong> Centroid (central)`,
+          `<strong>D.</strong> Orthocentre (on hypotenuse)`
+        ]),
+    solZh: Step(1, `「到三頂點等距」 = <strong>外心定義</strong>。`)
+        + Step(2, `驗證：直角三角形 → 外心 = 斜邊中點 \\(=\\left(\\dfrac{6}{2},\\dfrac{8}{2}\\right)=(3,4)\\) ✓`)
+        + Tip(`內心是到三<strong>邊</strong>等距，不要混淆！A 選項描述錯誤。`)
+        + Answer(`<strong>B</strong>`),
+    solEn: Step(1, `Equidistant from vertices = <strong>circumcentre</strong>.`)
+        + Step(2, `Right triangle: midpoint of hypotenuse \\(=(3,4)\\) ✓`)
+        + Answer(`<strong>B</strong>`)
+  },
+
+  {
+    id: 'W31', title: 'Hidden Orthocentre in a Route Plan / 路線圖中藏住的垂心',
+    topic: 'orthocentre', topicLabel: '垂心、垂直線', difficulty: 3, type: 'SA',
+    zh: Given(`三站點 \\(A=(1,1),\\ B=(9,1),\\ C=(4,6)\\)；集合點 \\(H\\) 為垂心`)
+        + Q(`求過 \\(H\\) 且<strong>垂直於 \\(AC\\)</strong> 的路線方程。`),
+    en: Given(`Stations \\(A=(1,1),\\ B=(9,1),\\ C=(4,6)\\); meeting point \\(H\\) = orthocentre`)
+        + Q(`Find road through \\(H\\) <strong>perpendicular to \\(AC\\)</strong>.`),
+    solZh: Step(1, `求 \\(H\\)：\\(AB\\) 水平 → \\(C\\) 高線 \\(x=4\\)。<br>\\(BC\\) 斜率 \\(\\dfrac{6-1}{4-9}=-1\\) → \\(A\\) 高線 \\(y-1=x-1 \\Rightarrow y=x\\)。聯立：`)
+        + Display(`H=(4,4)`)
+        + Step(2, `\\(AC\\) 斜率：`)
+        + Display(`m_{AC}=\\frac{6-1}{4-1}=\\frac{5}{3}`)
+        + Step(3, `垂直線斜率 \\(=-\\dfrac{3}{5}\\)，過 \\(H=(4,4)\\)：`)
+        + Display(`y-4=-\\frac{3}{5}(x-4)\\Rightarrow 3x+5y-32=0`)
+        + Answer(`\\(3x+5y-32=0\\)`),
+    solEn: Step(1, Display(`H=(4,4)`))
+        + Step(2, Display(`m_{AC}=\\frac{5}{3}`))
+        + Step(3, Display(`3x+5y-32=0`))
+        + Answer(`\\(3x+5y-32=0\\)`)
+  },
+
+  {
+    id: 'W32', title: "Quality Check with Euler's Formula / 用歐拉公式做質量檢查",
+    topic: 'mixed', topicLabel: '外心、內心、歐拉公式', difficulty: 3, type: 'SA',
+    zh: Given(`直角三角形 \\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\)`)
+        + Parts([
+          `<strong>(a)</strong> 求 \\(O,I,R,r\\)。`,
+          `<strong>(b)</strong> 驗證 \\(OI^2=R(R-2r)\\)。`
+        ]),
+    en: Given(`Right triangle \\(A=(0,0),\\ B=(8,0),\\ C=(0,6)\\)`)
+        + Parts([
+          `<strong>(a)</strong> Find \\(O,I,R,r\\).`,
+          `<strong>(b)</strong> Verify \\(OI^2=R(R-2r)\\).`
+        ]),
+    solZh: Step('a', `直角在 \\(A\\)。斜邊 \\(BC=\\sqrt{64+36}=10\\)：`)
+        + Display(`O=(4,3),\\quad R=5`)
+        + `<p class="mb-1">內切半徑 \\(r=\\dfrac{8+6-10}{2}=2\\)：</p>`
+        + Display(`I=(2,2),\\quad r=2`)
+        + Step('b', `驗證：`)
+        + Display(`OI^2=(4-2)^2+(3-2)^2=4+1=5`)
+        + Display(`R(R-2r)=5(5-4)=5`)
+        + Display(`OI^2=R(R-2r)\\ \\checkmark`)
+        + Answer(`<strong>(a)</strong> \\(O=(4,3),\\ I=(2,2),\\ R=5,\\ r=2\\) &nbsp;|&nbsp; <strong>(b)</strong> 已驗證`),
+    solEn: Step('a', Display(`O=(4,3),\\ R=5,\\ I=(2,2),\\ r=2`))
+        + Step('b', Display(`OI^2=5=R(R-2r)\\ \\checkmark`))
+        + Answer(`Verified.`)
+  }
+];
+
+function getStars(n) {
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    s += i < n ? '<span class="difficulty-star">★</span>' : '<span class="difficulty-empty">★</span>';
+  }
+  return s;
+}
+
+function getTopicClass(topic) {
+  const map = {
+    centroid: 'topic-centroid',
+    circumcentre: 'topic-circumcentre',
+    orthocentre: 'topic-orthocentre',
+    incentre: 'topic-incentre',
+    mixed: 'topic-mixed'
+  };
+  return map[topic] || 'topic-mixed';
+}
+
+function renderQuestions(filterTopicVal = 'all') {
+  const container = document.getElementById('questions-container');
+  const filtered = filterTopicVal === 'all' ? questions : questions.filter(q => q.topic === filterTopicVal);
+  
+  container.innerHTML = filtered.map(q => `
+    <div class="card bg-white rounded-2xl shadow-md p-6" data-topic="${q.topic}">
+      <div class="flex flex-wrap items-start justify-between mb-4 gap-2">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <span class="font-bold text-indigo-600 text-lg">${q.id}</span>
+            <span class="text-xs px-2 py-1 rounded-full ${getTopicClass(q.topic)} font-semibold">${q.topicLabel}</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700 font-semibold">${q.type}</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800">${q.title}</h3>
+        </div>
+        <div class="text-sm whitespace-nowrap">${getStars(q.difficulty)}</div>
+      </div>
+      
+      <div class="border-t pt-4">
+        <div class="flex gap-2 mb-3 border-b">
+          <button onclick="switchLang('${q.id}', 'zh')" id="lang-${q.id}-zh" class="lang-tab lang-tab-active px-4 py-2 text-sm font-semibold">🇭🇰 中文</button>
+          <button onclick="switchLang('${q.id}', 'en')" id="lang-${q.id}-en" class="lang-tab px-4 py-2 text-sm font-semibold text-gray-500">🇬🇧 English</button>
+        </div>
+        <div id="q-${q.id}-zh" class="question-text question-block text-gray-800 mb-4">${q.zh}</div>
+        <div id="q-${q.id}-en" class="question-text question-block text-gray-800 mb-4 hidden">${q.en}</div>
+      </div>
+      
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="toggleSolution('${q.id}')" id="btn-${q.id}" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-5 py-2 rounded-lg font-semibold text-sm shadow-md">
+          💡 顯示詳解 / Show Solution
+        </button>
+      </div>
+      
+      <div id="sol-${q.id}" class="hidden solution mt-4 p-4 bg-gradient-to-br from-yellow-50 to-orange-50 border-l-4 border-orange-400 rounded-lg">
+        <div class="flex gap-2 mb-3 border-b border-orange-200">
+          <button onclick="switchSolLang('${q.id}', 'zh')" id="sol-lang-${q.id}-zh" class="sol-lang-tab lang-tab-active px-3 py-1.5 text-sm font-semibold">🇭🇰 中文詳解</button>
+          <button onclick="switchSolLang('${q.id}', 'en')" id="sol-lang-${q.id}-en" class="sol-lang-tab px-3 py-1.5 text-sm font-semibold text-gray-500">🇬🇧 English Solution</button>
+        </div>
+        <div id="sol-${q.id}-zh" class="question-block text-gray-800">${q.solZh}</div>
+        <div id="sol-${q.id}-en" class="question-block text-gray-800 hidden">${q.solEn}</div>
+      </div>
+    </div>
+  `).join('');
+  
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(e => console.log(e));
+  }
+}
+
+function toggleSolution(id) {
+  const sol = document.getElementById('sol-' + id);
+  const btn = document.getElementById('btn-' + id);
+  if (sol.classList.contains('hidden')) {
+    sol.classList.remove('hidden');
+    btn.innerHTML = '🔒 隱藏詳解 / Hide Solution';
+    btn.classList.remove('from-indigo-500', 'to-purple-600');
+    btn.classList.add('from-gray-500', 'to-gray-700');
+    if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise([sol]).catch(e => console.log(e));
+  } else {
+    sol.classList.add('hidden');
+    btn.innerHTML = '💡 顯示詳解 / Show Solution';
+    btn.classList.add('from-indigo-500', 'to-purple-600');
+    btn.classList.remove('from-gray-500', 'to-gray-700');
+  }
+}
+
+function switchLang(id, lang) {
+  ['zh', 'en'].forEach(l => {
+    document.getElementById('q-' + id + '-' + l).classList.toggle('hidden', l !== lang);
+    const tab = document.getElementById('lang-' + id + '-' + l);
+    if (l === lang) {
+      tab.classList.add('lang-tab-active');
+      tab.classList.remove('text-gray-500');
+    } else {
+      tab.classList.remove('lang-tab-active');
+      tab.classList.add('text-gray-500');
+    }
+  });
+}
+
+function switchSolLang(id, lang) {
+  ['zh', 'en'].forEach(l => {
+    document.getElementById('sol-' + id + '-' + l).classList.toggle('hidden', l !== lang);
+    const tab = document.getElementById('sol-lang-' + id + '-' + l);
+    if (l === lang) {
+      tab.classList.add('lang-tab-active');
+      tab.classList.remove('text-gray-500');
+    } else {
+      tab.classList.remove('lang-tab-active');
+      tab.classList.add('text-gray-500');
+    }
+  });
+}
+
+function filterTopic(topic, evt) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('filter-btn-active'));
+  if (evt && evt.target) evt.target.classList.add('filter-btn-active');
+  renderQuestions(topic);
+}
+
+// Initialize
+renderQuestions();
+</script>
+
+
+
+</body></html>
